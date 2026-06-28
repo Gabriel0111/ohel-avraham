@@ -126,10 +126,10 @@ export function RequestDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md p-0 gap-0 overflow-hidden rounded-2xl">
-        <DialogHeader className="relative bg-gradient-to-b from-violet-500/8 to-transparent px-6 pt-6 pb-4 text-start border-b border-border/50">
+        <DialogHeader className="relative bg-gradient-to-b from-primary/8 to-transparent px-6 pt-6 pb-4 text-start border-b border-border/50">
           <div className="flex items-center gap-3">
-            <div className="size-10 rounded-xl bg-violet-500/10 flex items-center justify-center shrink-0 ring-1 ring-violet-500/15">
-              <Send className="size-5 text-violet-600 dark:text-violet-400" />
+            <div className="size-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 ring-1 ring-primary/15">
+              <Send className="size-5 text-primary" />
             </div>
             <div className="min-w-0">
               <DialogTitle className="text-base font-bold tracking-tight">
