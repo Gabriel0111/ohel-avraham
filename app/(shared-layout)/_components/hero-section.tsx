@@ -521,17 +521,6 @@ export function HeroSection() {
         <div className="grid md:grid-cols-2 gap-10 lg:gap-16 items-center">
           {/* Gauche — texte */}
           <div className="flex flex-col gap-7">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-            >
-              <span className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/8 px-4 py-1.5 text-sm font-medium text-primary">
-                <span className="size-1.5 rounded-full bg-primary" />
-                {t.hero.badge}
-              </span>
-            </motion.div>
-
             <motion.h1
               className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-foreground leading-[1.1] text-balance"
               initial={{ opacity: 0, y: 30 }}

@@ -55,7 +55,10 @@ import type { Language } from "@/lib/i18n/translations";
 import { LANGUAGE_META } from "@/lib/i18n/lang";
 
 const LANGUAGES: { value: Language; label: string; flag: string }[] = (
-  Object.entries(LANGUAGE_META) as [Language, (typeof LANGUAGE_META)[Language]][]
+  Object.entries(LANGUAGE_META) as [
+    Language,
+    (typeof LANGUAGE_META)[Language],
+  ][]
 ).map(([value, meta]) => ({ value, ...meta }));
 
 const Navbar = () => {
@@ -138,7 +141,7 @@ const Navbar = () => {
               <Button
                 variant="ghost"
                 size="sm"
-                className="hidden h-8 gap-1.5 px-2.5 text-xs font-medium text-muted-foreground hover:text-foreground md:inline-flex"
+                className="hidden h-8 gap-1.5 px-2.5 text-xs font-medium hover:text-foreground md:inline-flex"
               >
                 <span>{currentLang.flag}</span>
                 <span>{currentLang.label}</span>

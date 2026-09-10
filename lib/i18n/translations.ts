@@ -204,10 +204,9 @@ export const translations = {
       hostedOn: "Hosted on",
     },
     hero: {
-      badge: "Bringing the spirit of Abraham's hospitality to life",
-      titleLine1: "Share the warmth of",
-      titleHighlight: "Shabbat",
-      titleLine2: "with open doors",
+      titleLine1: "Let others enjoy the",
+      titleHighlight: "holiness",
+      titleLine2: "of Shabbat too",
       description:
         "Ohel Avraham connects hosts who open their homes for Shabbat meals with guests looking for a warm, meaningful experience. No one should eat alone.",
       getStarted: "Get Started",
@@ -925,10 +924,9 @@ export const translations = {
       hostedOn: "Reçu(e) le",
     },
     hero: {
-      badge: "Faire vivre l'esprit d'hospitalité d'Avraham",
-      titleLine1: "Partagez la chaleur du",
-      titleHighlight: "Chabbat",
-      titleLine2: "portes ouvertes",
+      titleLine1: "Faites profiter aussi les autres",
+      titleHighlight: "de la sainteté",
+      titleLine2: "du Chabbat",
       description:
         "Ohel Avraham met en relation des hôtes qui ouvrent leur maison pour les repas de Chabbat avec des invités à la recherche d'une expérience chaleureuse et enrichissante. Personne ne devrait manger seul.",
       getStarted: "Commencer",
@@ -1659,10 +1657,9 @@ export const translations = {
       hostedOn: "התארח/ה בתאריך",
     },
     hero: {
-      badge: "מביאים לחיים את רוח האירוח של אברהם",
-      titleLine1: "שתפו את חמימות",
-      titleHighlight: "שבת",
-      titleLine2: "עם דלתות פתוחות",
+      titleLine1: "תנו גם לאחרים",
+      titleHighlight: "להנות",
+      titleLine2: "מקדושת השבת",
       description:
         "אוהל אברהם מחבר בין מארחים שפותחים את בתיהם לארוחות שבת לבין אורחים המחפשים חוויה חמה ומשמעותית. אף אחד לא צריך לאכול לבד.",
       getStarted: "בואו נתחיל",
