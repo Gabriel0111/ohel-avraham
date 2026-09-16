@@ -1,4 +1,9 @@
-import { mutation, query, type QueryCtx } from "./_generated/server";
+import {
+  internalMutation,
+  mutation,
+  query,
+  type QueryCtx,
+} from "./_generated/server";
 import { ConvexError, v } from "convex/values";
 import { internal } from "./_generated/api";
 import { RequestStatusV } from "./validators/request";
@@ -661,6 +666,126 @@ export const getIncomingPendingCount = query({
       (r) => initiatorOf(r) === "host",
     ).length;
     return toAnswerAsHost + toAnswerAsGuest;
+  },
+});
+
+// ─── Reminder crons ──────────────────────────────────────────────────────────
+// Both jobs are idempotent via a `*ReminderSentAt` stamp on the row, so the
+// daily cron (convex/crons.ts) can run at any time without double-sending.
+
+const PENDING_REMINDER_DELAY_MS = 3 * ONE_DAY_MS;
+// A window, not a point in time — the cron runs once a day, so this must be
+// wider than the run interval or a Shabbat 1–2 days out could fall between
+// two runs and never get reminded.
+const SHABBAT_REMINDER_MIN_MS = 1 * ONE_DAY_MS;
+const SHABBAT_REMINDER_MAX_MS = 2 * ONE_DAY_MS;
+
+// Nudges whoever hasn't answered a thread open for more than 3 days (and
+// still relevant — the date hasn't passed).
+export const sendPendingResponseReminders = internalMutation({
+  args: {},
+  returns: v.null(),
+  handler: async (ctx) => {
+    const now = Date.now();
+    const pending = await ctx.db
+      .query("requests")
+      .withIndex("by_status_respondedAt", (q) => q.eq("status", "pending"))
+      .collect();
+
+    const due = pending.filter(
+      (r) =>
+        !r.pendingReminderSentAt &&
+        now - r.createdAt >= PENDING_REMINDER_DELAY_MS &&
+        r.date >= now,
+    );
+
+    for (const r of due) {
+      const initiator = initiatorOf(r);
+      const responderAuthUserId =
+        initiator === "guest" ? r.hostAuthUserId : r.guestAuthUserId;
+      const initiatorAuthUserId =
+        initiator === "guest" ? r.guestAuthUserId : r.hostAuthUserId;
+
+      const [responder, initiatorUser] = await Promise.all([
+        getUserByAuthId(ctx, responderAuthUserId),
+        getUserByAuthId(ctx, initiatorAuthUserId),
+      ]);
+
+      if (responder?.email) {
+        await ctx.scheduler.runAfter(0, internal.emails.sendEmail, {
+          to: responder.email,
+          subject:
+            initiator === "guest"
+              ? "Une demande attend toujours votre réponse – Ohel Avraham"
+              : "Une invitation attend toujours votre réponse – Ohel Avraham",
+          payload: {
+            type: "pending_response_reminder",
+            counterpartyName:
+              initiatorUser?.name ?? (initiator === "guest" ? "Un invité" : "Un hôte"),
+            date: formatDate(r.date),
+            kind: initiator === "guest" ? "request" : "invitation",
+          },
+        });
+      }
+
+      await ctx.db.patch(r._id, { pendingReminderSentAt: now });
+    }
+    return null;
+  },
+});
+
+// Reminds both parties of an accepted match roughly 1–2 days before the date.
+export const sendShabbatReminders = internalMutation({
+  args: {},
+  returns: v.null(),
+  handler: async (ctx) => {
+    const now = Date.now();
+    const accepted = await ctx.db
+      .query("requests")
+      .withIndex("by_status_respondedAt", (q) => q.eq("status", "accepted"))
+      .collect();
+
+    const due = accepted.filter((r) => {
+      if (r.shabbatReminderSentAt) return false;
+      const delta = r.date - now;
+      return delta >= SHABBAT_REMINDER_MIN_MS && delta <= SHABBAT_REMINDER_MAX_MS;
+    });
+
+    for (const r of due) {
+      const [guestUser, hostUser] = await Promise.all([
+        getUserByAuthId(ctx, r.guestAuthUserId),
+        getUserByAuthId(ctx, r.hostAuthUserId),
+      ]);
+      const date = formatDate(r.date);
+
+      if (hostUser?.email) {
+        await ctx.scheduler.runAfter(0, internal.emails.sendEmail, {
+          to: hostUser.email,
+          subject: "Votre Chabbat approche – Ohel Avraham",
+          payload: {
+            type: "shabbat_reminder",
+            counterpartyName: guestUser?.name ?? "Votre invité",
+            date,
+            viewerRole: "host",
+          },
+        });
+      }
+      if (guestUser?.email) {
+        await ctx.scheduler.runAfter(0, internal.emails.sendEmail, {
+          to: guestUser.email,
+          subject: "Votre Chabbat approche – Ohel Avraham",
+          payload: {
+            type: "shabbat_reminder",
+            counterpartyName: hostUser?.name ?? "Votre hôte",
+            date,
+            viewerRole: "guest",
+          },
+        });
+      }
+
+      await ctx.db.patch(r._id, { shabbatReminderSentAt: now });
+    }
+    return null;
   },
 });
 

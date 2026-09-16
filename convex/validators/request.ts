@@ -36,4 +36,9 @@ export const RequestFields = {
   status: RequestStatusV,
   createdAt: v.number(),
   respondedAt: v.optional(v.number()),
+
+  // Reminder bookkeeping — each timestamp is set once the corresponding
+  // reminder email has gone out, so the daily cron never re-sends it.
+  pendingReminderSentAt: v.optional(v.number()),
+  shabbatReminderSentAt: v.optional(v.number()),
 };

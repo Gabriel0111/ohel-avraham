@@ -1,7 +1,7 @@
 import { mutation, query, type QueryCtx } from "./_generated/server";
 import { ConvexError, v } from "convex/values";
 import { HostFields } from "./validators/host";
-import { api } from "./_generated/api";
+import { api, internal } from "./_generated/api";
 import type { Doc } from "./_generated/dataModel";
 import { attachUsers } from "./helpers/attachUsers";
 
@@ -37,6 +37,19 @@ export const createHost = mutation({
     });
 
     await ctx.runMutation(api.users.addRoleToMe, { role: "host" });
+
+    // "Profile complete" email, tailored to the host role (best-effort).
+    const user = await ctx.db
+      .query("users")
+      .withIndex("by_authUserId", (q) => q.eq("authUserId", authUserId))
+      .unique();
+    if (user?.email) {
+      await ctx.scheduler.runAfter(0, internal.emails.sendEmail, {
+        to: user.email,
+        subject: "Votre profil hôte est prêt — Ohel Avraham",
+        payload: { type: "profile_complete", name: user.name ?? "", role: "host" },
+      });
+    }
 
     return { success: true, id };
   },
