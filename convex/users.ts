@@ -162,6 +162,16 @@ export const createUser = mutation({
         sourceUrl: image,
       });
     }
+
+    // Welcome email (best-effort, out of band) — sent once, right when the
+    // Convex user doc is first created.
+    if (email) {
+      await ctx.scheduler.runAfter(0, internal.emails.sendEmail, {
+        to: email,
+        subject: "Bienvenue sur Ohel Avraham",
+        payload: { type: "welcome", name: name ?? "" },
+      });
+    }
     return null;
   },
 });
@@ -250,11 +260,24 @@ export const verifyUser = mutation({
 
     if (caller?.role !== "admin") throw new ConvexError({ code: "forbidden" });
 
+    const targetUser = await ctx.db.get(userId);
+    if (!targetUser) throw new ConvexError({ code: "userNotFound" });
+
     await ctx.db.patch(userId, {
       isVerified: true,
       verifiedBy: caller.name ?? identity.subject,
       verifiedAt: Date.now(),
     });
+
+    // Notify the newly-verified user by email (best-effort, out of band).
+    // Skip re-notifying on a no-op re-verify.
+    if (targetUser.email && !targetUser.isVerified) {
+      await ctx.scheduler.runAfter(0, internal.emails.sendEmail, {
+        to: targetUser.email,
+        subject: "Votre compte Ohel Avraham a été vérifié",
+        payload: { type: "account_verified", name: targetUser.name ?? "" },
+      });
+    }
     return { success: true };
   },
 });
@@ -395,7 +418,26 @@ export const blockUser = mutation({
 
     if (caller?.role !== "admin") throw new ConvexError({ code: "forbidden" });
 
+    const targetUser = await ctx.db.get(userId);
+    if (!targetUser) throw new ConvexError({ code: "userNotFound" });
+
     await ctx.db.patch(userId, { isBlocked: blocked });
+
+    // Notify the affected user by email (best-effort, out of band). Skip when
+    // the status doesn't actually change.
+    if (targetUser.email && (targetUser.isBlocked ?? false) !== blocked) {
+      await ctx.scheduler.runAfter(0, internal.emails.sendEmail, {
+        to: targetUser.email,
+        subject: blocked
+          ? "Votre compte Ohel Avraham a été suspendu"
+          : "Votre compte Ohel Avraham a été réactivé",
+        payload: {
+          type: "account_blocked_status",
+          name: targetUser.name ?? "",
+          blocked,
+        },
+      });
+    }
     return { success: true };
   },
 });

@@ -7,7 +7,7 @@ import {
   GenderV,
   LanguageV,
 } from "./validators/guest";
-import { api } from "./_generated/api";
+import { api, internal } from "./_generated/api";
 import { attachUsers } from "./helpers/attachUsers";
 import type { Doc } from "./_generated/dataModel";
 
@@ -86,6 +86,19 @@ export const createGuest = mutation({
     });
 
     await ctx.runMutation(api.users.addRoleToMe, { role: "guest" });
+
+    // "Profile complete" email, tailored to the guest role (best-effort).
+    const user = await ctx.db
+      .query("users")
+      .withIndex("by_authUserId", (q) => q.eq("authUserId", authUserId))
+      .unique();
+    if (user?.email) {
+      await ctx.scheduler.runAfter(0, internal.emails.sendEmail, {
+        to: user.email,
+        subject: "Votre profil invité est prêt — Ohel Avraham",
+        payload: { type: "profile_complete", name: user.name ?? "", role: "guest" },
+      });
+    }
 
     return { success: true, id };
   },

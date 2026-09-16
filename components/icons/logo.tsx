@@ -12,7 +12,7 @@ export const Logo = ({ className }: { className?: string }) => {
     <span className={cn("block text-2xl font-bold tracking-tight", className)}>
       {lang === "he" ? (
         <>
-          אוהל<span className="text-primary">אברהם</span>
+          אוהל <span className="text-primary">אברהם</span>
         </>
       ) : (
         <>

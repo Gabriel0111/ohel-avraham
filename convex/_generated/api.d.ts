@@ -11,6 +11,7 @@
 import type * as auth from "../auth.js";
 import type * as avatars from "../avatars.js";
 import type * as contact from "../contact.js";
+import type * as crons from "../crons.js";
 import type * as emails from "../emails.js";
 import type * as enums from "../enums.js";
 import type * as guests from "../guests.js";
@@ -37,6 +38,7 @@ declare const fullApi: ApiFromModules<{
   auth: typeof auth;
   avatars: typeof avatars;
   contact: typeof contact;
+  crons: typeof crons;
   emails: typeof emails;
   enums: typeof enums;
   guests: typeof guests;

@@ -255,13 +255,15 @@ function MessageQuote({ message }: { message: string }) {
 function DashboardButton({
   label = "Voir sur mon tableau de bord",
   color = AMBER,
+  href = `${siteUrl}/dashboard/requests`,
 }: {
   label?: string;
   color?: string;
+  href?: string;
 }) {
   return (
     <Button
-      href={`${siteUrl}/dashboard/requests`}
+      href={href}
       style={{
         display: "inline-block",
         backgroundColor: color,
@@ -532,6 +534,192 @@ export function InvitationResponseEmail({
   );
 }
 
+/** Successful sign-up — sent once, right after the account is created */
+export function WelcomeEmail({ name }: { name: string }) {
+  return (
+    <EmailLayout preview="Bienvenue sur Ohel Avraham">
+      <TitleBlock
+        title={name ? `Bienvenue, ${name} !` : "Bienvenue !"}
+        subtitle="Votre compte a bien été créé. Complétez votre profil pour commencer à échanger des invitations de Chabbat."
+      />
+
+      <Text style={{ margin: "0 0 4px", fontSize: 14, color: MUTED, lineHeight: "1.7" }}>
+        Un(e) administrateur(trice) vérifiera votre profil sous peu — vous recevrez un email dès
+        que votre compte sera validé.
+      </Text>
+
+      <DashboardButton label="Compléter mon profil" href={`${siteUrl}/dashboard/profile`} />
+    </EmailLayout>
+  );
+}
+
+/** Admin verifies the account — sent once, when `isVerified` flips to true */
+export function AccountVerifiedEmail({ name }: { name: string }) {
+  return (
+    <EmailLayout preview="Votre compte a été vérifié">
+      <TitleBlock
+        title={name ? `${name}, votre compte est vérifié !` : "Votre compte est vérifié !"}
+        subtitle="Bonne nouvelle."
+      />
+
+      <Text style={{ margin: "0 0 4px", fontSize: 14, color: INK, lineHeight: "1.7" }}>
+        Un(e) administrateur(trice) a validé votre profil. Vous pouvez désormais envoyer et
+        recevoir des invitations pour Chabbat.
+      </Text>
+
+      <DashboardButton label="Accéder à mon tableau de bord" href={`${siteUrl}/dashboard`} color={GREEN} />
+    </EmailLayout>
+  );
+}
+
+/** Admin blocks or unblocks the account */
+export function AccountBlockedStatusEmail({
+  name,
+  blocked,
+}: {
+  name: string;
+  blocked: boolean;
+}) {
+  const title = blocked ? "Votre compte a été suspendu" : "Votre compte a été réactivé";
+  return (
+    <EmailLayout preview={title}>
+      <TitleBlock
+        title={name ? `${name}, ${title[0].toLowerCase()}${title.slice(1)}` : title}
+        subtitle={
+          blocked
+            ? "Un(e) administrateur(trice) a suspendu l’accès à votre compte."
+            : "Un(e) administrateur(trice) a levé la suspension de votre compte."
+        }
+      />
+
+      <Text style={{ margin: "0 0 4px", fontSize: 14, color: INK, lineHeight: "1.7" }}>
+        {blocked
+          ? "Vous ne pouvez plus envoyer ni recevoir d’invitations tant que votre compte est suspendu. Si vous pensez qu’il s’agit d’une erreur, contactez-nous."
+          : "Vous pouvez de nouveau envoyer et recevoir des invitations pour Chabbat."}
+      </Text>
+
+      {!blocked && (
+        <DashboardButton
+          label="Accéder à mon tableau de bord"
+          href={`${siteUrl}/dashboard`}
+          color={GREEN}
+        />
+      )}
+    </EmailLayout>
+  );
+}
+
+/** Profile completed — sent once, tailored to the role just registered */
+export function ProfileCompleteEmail({
+  name,
+  role,
+}: {
+  name: string;
+  role: "host" | "guest";
+}) {
+  const title = role === "host" ? "Votre profil hôte est prêt" : "Votre profil invité est prêt";
+  const subtitle =
+    role === "host"
+      ? "Vous pouvez désormais recevoir des demandes et inviter des invités pour Chabbat."
+      : "Vous pouvez désormais parcourir les hôtes disponibles et envoyer des demandes.";
+
+  return (
+    <EmailLayout preview={title}>
+      <TitleBlock title={name ? `${name}, ${title.toLowerCase()}` : title} subtitle={subtitle} />
+
+      <Text style={{ margin: "0 0 4px", fontSize: 14, color: MUTED, lineHeight: "1.7" }}>
+        {role === "host"
+          ? "Dès que votre profil sera vérifié par un(e) administrateur(trice), il apparaîtra dans les recherches des invités."
+          : "Dès que votre profil sera vérifié par un(e) administrateur(trice), vous pourrez envoyer vos premières demandes."}
+      </Text>
+
+      <DashboardButton
+        label={role === "host" ? "Voir mon profil hôte" : "Chercher un hôte"}
+        href={role === "host" ? `${siteUrl}/dashboard/profile` : `${siteUrl}/dashboard`}
+      />
+    </EmailLayout>
+  );
+}
+
+/** Pending thread reminder — nudges whoever hasn't answered yet */
+export function PendingResponseReminderEmail({
+  counterpartyName,
+  date,
+  kind,
+}: {
+  counterpartyName: string;
+  date: string;
+  kind: "request" | "invitation";
+}) {
+  const title =
+    kind === "request" ? "Une demande attend votre réponse" : "Une invitation attend votre réponse";
+  return (
+    <EmailLayout preview={`${counterpartyName} attend toujours votre réponse`}>
+      <TitleBlock
+        title={title}
+        subtitle="Un peu de retard — la personne concernée attend toujours de vos nouvelles."
+      />
+
+      <PersonRow
+        name={counterpartyName}
+        sub={kind === "request" ? "souhaite être reçu(e)" : "vous invite à sa table"}
+      />
+
+      <DateBadge date={date} />
+
+      <Text style={{ marginTop: 20, fontSize: 14, color: MUTED, lineHeight: "1.6" }}>
+        Connectez-vous à votre tableau de bord pour{" "}
+        <strong style={{ color: INK }}>accepter</strong> ou{" "}
+        <strong style={{ color: INK }}>refuser</strong>.
+      </Text>
+
+      <DashboardButton label="Répondre maintenant" />
+    </EmailLayout>
+  );
+}
+
+/** Upcoming Shabbat reminder — sent a couple of days before an accepted match */
+export function ShabbatReminderEmail({
+  counterpartyName,
+  date,
+  viewerRole,
+}: {
+  counterpartyName: string;
+  date: string;
+  viewerRole: "host" | "guest";
+}) {
+  return (
+    <EmailLayout preview={`Chabbat approche — le ${date}`}>
+      <TitleBlock
+        title="Votre Chabbat approche !"
+        subtitle={
+          viewerRole === "host"
+            ? "Un rappel amical avant d’accueillir votre invité."
+            : "Un rappel amical avant votre Chabbat chez votre hôte."
+        }
+      />
+
+      <PersonRow
+        name={counterpartyName}
+        sub={viewerRole === "host" ? "sera votre invité(e)" : "vous accueillera"}
+        subColor={GREEN}
+        tint={GREEN_TINT}
+        tintText={GREEN}
+      />
+
+      <DateBadge date={date} color={GREEN} bg={GREEN_TINT} />
+
+      <Text style={{ marginTop: 16, fontSize: 14, color: MUTED, lineHeight: "1.6" }}>
+        {viewerRole === "host"
+          ? "Retrouvez les coordonnées de votre invité dans votre tableau de bord."
+          : "Retrouvez l’adresse et le numéro de téléphone de votre hôte dans votre tableau de bord."}
+      </Text>
+
+      <DashboardButton label="Voir les coordonnées" color={GREEN} />
+    </EmailLayout>
+  );
+}
+
 /** Contact form submission — sent to the platform operator */
 export function ContactEmail({
   name,
@@ -569,7 +757,23 @@ export type EmailPayload =
   | { type: "invitation_response"; guestName: string; date: string; accepted: boolean }
   | { type: "contact"; name: string; email: string; message: string }
   | { type: "reset_password"; url: string }
-  | { type: "verify_otp"; otp: string };
+  | { type: "verify_otp"; otp: string }
+  | { type: "welcome"; name: string }
+  | { type: "account_verified"; name: string }
+  | { type: "account_blocked_status"; name: string; blocked: boolean }
+  | { type: "profile_complete"; name: string; role: "host" | "guest" }
+  | {
+      type: "pending_response_reminder";
+      counterpartyName: string;
+      date: string;
+      kind: "request" | "invitation";
+    }
+  | {
+      type: "shabbat_reminder";
+      counterpartyName: string;
+      date: string;
+      viewerRole: "host" | "guest";
+    };
 
 export async function renderEmail(payload: EmailPayload): Promise<string> {
   switch (payload.type) {
@@ -609,6 +813,32 @@ export async function renderEmail(payload: EmailPayload): Promise<string> {
     case "contact":
       return await render(
         <ContactEmail name={payload.name} email={payload.email} message={payload.message} />,
+      );
+    case "welcome":
+      return await render(<WelcomeEmail name={payload.name} />);
+    case "account_verified":
+      return await render(<AccountVerifiedEmail name={payload.name} />);
+    case "account_blocked_status":
+      return await render(
+        <AccountBlockedStatusEmail name={payload.name} blocked={payload.blocked} />,
+      );
+    case "profile_complete":
+      return await render(<ProfileCompleteEmail name={payload.name} role={payload.role} />);
+    case "pending_response_reminder":
+      return await render(
+        <PendingResponseReminderEmail
+          counterpartyName={payload.counterpartyName}
+          date={payload.date}
+          kind={payload.kind}
+        />,
+      );
+    case "shabbat_reminder":
+      return await render(
+        <ShabbatReminderEmail
+          counterpartyName={payload.counterpartyName}
+          date={payload.date}
+          viewerRole={payload.viewerRole}
+        />,
       );
   }
 }

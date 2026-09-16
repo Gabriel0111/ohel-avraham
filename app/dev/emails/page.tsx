@@ -76,6 +76,66 @@ const SAMPLES: { label: string; payload: EmailPayload }[] = [
     },
   },
   {
+    label: "Bienvenue (→ nouvel inscrit)",
+    payload: { type: "welcome", name: "Sarah Cohen" },
+  },
+  {
+    label: "Compte vérifié par l’admin (→ utilisateur)",
+    payload: { type: "account_verified", name: "Sarah Cohen" },
+  },
+  {
+    label: "Compte suspendu (→ utilisateur)",
+    payload: { type: "account_blocked_status", name: "Sarah Cohen", blocked: true },
+  },
+  {
+    label: "Compte réactivé (→ utilisateur)",
+    payload: { type: "account_blocked_status", name: "Sarah Cohen", blocked: false },
+  },
+  {
+    label: "Profil hôte prêt (→ hôte)",
+    payload: { type: "profile_complete", name: "Moshé Lévi", role: "host" },
+  },
+  {
+    label: "Profil invité prêt (→ invité)",
+    payload: { type: "profile_complete", name: "Sarah Cohen", role: "guest" },
+  },
+  {
+    label: "Rappel — demande sans réponse (→ hôte)",
+    payload: {
+      type: "pending_response_reminder",
+      counterpartyName: "Sarah Cohen",
+      date: "vendredi 10 juillet 2026",
+      kind: "request",
+    },
+  },
+  {
+    label: "Rappel — invitation sans réponse (→ invité)",
+    payload: {
+      type: "pending_response_reminder",
+      counterpartyName: "Moshé Lévi",
+      date: "vendredi 10 juillet 2026",
+      kind: "invitation",
+    },
+  },
+  {
+    label: "Rappel Chabbat approche (→ hôte)",
+    payload: {
+      type: "shabbat_reminder",
+      counterpartyName: "Sarah Cohen",
+      date: "vendredi 10 juillet 2026",
+      viewerRole: "host",
+    },
+  },
+  {
+    label: "Rappel Chabbat approche (→ invité)",
+    payload: {
+      type: "shabbat_reminder",
+      counterpartyName: "Moshé Lévi",
+      date: "vendredi 10 juillet 2026",
+      viewerRole: "guest",
+    },
+  },
+  {
     label: "Message de contact (→ opérateur)",
     payload: {
       type: "contact",
