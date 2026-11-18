@@ -97,7 +97,7 @@ export function HostsTable({
   onBulkDelete: () => void;
   onClearSelection: () => void;
 }) {
-  const { t } = useT();
+  const { t, lang } = useT();
   const lastClickedIdRef = useRef<string | null>(null);
   const selectionCount = selectedIds.size;
 
@@ -370,7 +370,7 @@ export function HostsTable({
                       </TableCell>
                       <TableCell className="hidden xl:table-cell py-3">
                         <span className="text-xs text-muted-foreground whitespace-nowrap">
-                          {formatDate(host._creationTime)}
+                          {formatDate(host._creationTime, lang)}
                         </span>
                       </TableCell>
                       <TableCell className="hidden xl:table-cell py-3">

@@ -31,6 +31,7 @@ import { useT } from "@/lib/i18n/context";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { LanguageSelect } from "@/components/ui/language-select";
 import { cn } from "@/lib/utils";
+import { isVerifiedAccount } from "@/convex/helpers/canAccessRole";
 
 // Sentinel for the "all regions" choice in the region step.
 const ALL_REGIONS = "__all__";
@@ -71,7 +72,7 @@ export function GuestSearchDialog({
   const guests = guestsResult ?? cachedGuests;
 
   // Inviting requires an admin-verified host account.
-  const isVerified = currentUser?.isVerified === true;
+  const isVerified = isVerifiedAccount(currentUser);
   const isLoading = guests === undefined || currentUser === undefined;
 
   const allGuests = useMemo(() => guests ?? [], [guests]);

@@ -47,7 +47,7 @@ export function HostDetailDialog({
   onConfirm: (userId: Id<"users">) => void;
   onClose: () => void;
 }) {
-  const { t } = useT();
+  const { t, lang } = useT();
   if (!host) return null;
   // Admins are implicitly trusted, so only non-admin hosts can be "pending".
   const needsVerification =
@@ -141,7 +141,7 @@ export function HostDetailDialog({
               </DetailRow>
             )}
             <DetailRow icon={Calendar} tone="indigo" label={t.form.dateOfBirth}>
-              {formatDate(host.dob)}
+              {formatDate(host.dob, lang)}
               <span className="text-muted-foreground font-normal">
                 {" "}
                 · {computeAge(host.dob)} {t.form.yearsOld}

@@ -3,6 +3,7 @@
 import {
   Icon,
   IconBuildingCommunity,
+  IconChartBar,
   IconMailForward,
   IconUserCircle,
   IconUsers,
@@ -64,6 +65,12 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>) {
       title: t.nav.people,
       url: `${hostname}/people`,
       icon: IconUsers,
+      minRole: "admin",
+    },
+    {
+      title: t.nav.stats,
+      url: `${hostname}/stats`,
+      icon: IconChartBar,
       minRole: "admin",
     },
   ];

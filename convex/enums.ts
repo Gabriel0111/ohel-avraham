@@ -20,3 +20,6 @@ export const UILanguage = v.union(
   v.literal("fr"),
   v.literal("he"),
 );
+
+// Visitor analytics bucket granularity (see convex/analytics.ts).
+export const VisitPeriod = v.union(v.literal("hour"), v.literal("day"));

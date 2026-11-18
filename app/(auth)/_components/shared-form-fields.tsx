@@ -170,6 +170,9 @@ const DobInput = ({
           value={text}
           inputMode="numeric"
           placeholder="dd/MM/yyyy"
+          // Digits read left-to-right even in Hebrew; the calendar button sits
+          // on the right, hence pr-10.
+          dir="ltr"
           onChange={(e) => handleTextChange(e.target.value)}
           onBlur={field.onBlur}
           aria-invalid={fieldState.invalid}

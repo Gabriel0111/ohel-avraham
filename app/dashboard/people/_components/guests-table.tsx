@@ -96,7 +96,7 @@ export function GuestsTable({
   onBulkDelete: () => void;
   onClearSelection: () => void;
 }) {
-  const { t } = useT();
+  const { t, lang } = useT();
   const lastClickedIdRef = useRef<string | null>(null);
   const selectionCount = selectedIds.size;
 
@@ -358,7 +358,7 @@ export function GuestsTable({
                       </TableCell>
                       <TableCell className="hidden lg:table-cell py-3">
                         <span className="text-xs text-muted-foreground">
-                          {formatDate(guest.dob)}
+                          {formatDate(guest.dob, lang)}
                         </span>
                       </TableCell>
                       <TableCell className="hidden lg:table-cell py-3">
@@ -374,7 +374,7 @@ export function GuestsTable({
                       </TableCell>
                       <TableCell className="hidden xl:table-cell py-3">
                         <span className="text-xs text-muted-foreground whitespace-nowrap">
-                          {formatDate(guest._creationTime)}
+                          {formatDate(guest._creationTime, lang)}
                         </span>
                       </TableCell>
                       <TableCell className="hidden xl:table-cell py-3">

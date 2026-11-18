@@ -8,6 +8,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { LanguageProvider } from "@/lib/i18n/context";
 import { LANG_COOKIE, isLanguage } from "@/lib/i18n/lang";
 import { AuthSync } from "@/components/auth-sync";
+import { VisitTracker } from "@/components/visit-tracker";
 import { CookieBanner } from "@/components/cookie-consent/cookie-banner";
 import { SkipLink } from "@/components/layout/skip-link";
 import { getToken } from "@/lib/auth-server";
@@ -124,6 +125,7 @@ export default async function RootLayout({
               <ConvexClientProvider initialToken={initialToken}>
                 <SkipLink />
                 <AuthSync />
+                <VisitTracker />
                 {children}
                 <Toaster richColors closeButton />
                 <CookieBanner />

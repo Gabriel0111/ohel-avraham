@@ -40,7 +40,7 @@ export function GuestDetailDialog({
   onConfirm: (userId: Id<"users">) => void;
   onClose: () => void;
 }) {
-  const { t } = useT();
+  const { t, lang } = useT();
   if (!guest) return null;
   // Admins are implicitly trusted, so only non-admin guests can be "pending".
   const needsVerification =
@@ -100,7 +100,7 @@ export function GuestDetailDialog({
               </DetailRow>
             )}
             <DetailRow icon={Calendar} tone="indigo" label={t.form.dateOfBirth}>
-              {formatDate(guest.dob)}
+              {formatDate(guest.dob, lang)}
               <span className="text-muted-foreground font-normal">
                 {" "}
                 · {computeAge(guest.dob)} {t.form.yearsOld}

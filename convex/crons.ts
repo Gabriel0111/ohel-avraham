@@ -19,4 +19,12 @@ crons.interval(
   {},
 );
 
+// Purge stale presence and per-visitor dedupe rows (visitor analytics).
+crons.interval(
+  "visitor analytics cleanup",
+  { hours: 24 },
+  internal.analytics.cleanupVisitorData,
+  {},
+);
+
 export default crons;

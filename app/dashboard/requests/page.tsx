@@ -48,6 +48,7 @@ import type { FunctionReturnType } from "convex/server";
 import { cn } from "@/lib/utils";
 import { PageHeader } from "@/app/dashboard/_components/dashboard-page-ui/page-header";
 import { DetailList, DetailRow } from "@/components/ui/detail-list";
+import { formatFullDate } from "@/lib/format-date";
 
 type Status = "pending" | "accepted" | "declined" | "cancelled";
 
@@ -73,13 +74,6 @@ function computeAge(dobMs: number): number {
   const m = today.getMonth() - dob.getMonth();
   if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
   return age;
-}
-
-function formatDate(ms: number, lang: string) {
-  return new Date(ms).toLocaleDateString(
-    lang === "fr" ? "fr-FR" : lang === "he" ? "he-IL" : "en-US",
-    { weekday: "short", day: "2-digit", month: "long", year: "numeric" },
-  );
 }
 
 function StatusBadge({ status }: { status: Status }) {
@@ -125,7 +119,7 @@ function PartyDateRow({
       <span className="inline-flex items-center gap-1.5">
         <CalendarDays className="size-3.5" />
         <span className={cn(expired && "text-muted-foreground/50")}>
-          {formatDate(date, lang)}
+          {formatFullDate(date, lang)}
         </span>
         {expired && <EnumPill color="slate">{t.requests.expired}</EnumPill>}
       </span>

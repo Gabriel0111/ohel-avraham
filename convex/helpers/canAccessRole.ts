@@ -19,3 +19,17 @@ export function canAccess(
 
   return actorLevel >= targetLevel;
 }
+
+// Admins are always considered verified and never blocked: they bypass every
+// verification gate. Dependency-free so the frontend can share it.
+export function isVerifiedAccount(
+  user: { role?: string | null; isVerified?: boolean | null } | null | undefined,
+): boolean {
+  return user?.role === "admin" || user?.isVerified === true;
+}
+
+export function isBlockedAccount(
+  user: { role?: string | null; isBlocked?: boolean | null } | null | undefined,
+): boolean {
+  return user?.role !== "admin" && user?.isBlocked === true;
+}
