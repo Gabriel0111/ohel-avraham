@@ -186,6 +186,8 @@ export const addRoleToMe = mutation({
     const identity = await ctx.auth.getUserIdentity();
     if (!identity) throw new ConvexError({ code: "unauthorized" });
     const authUserId = identity.subject;
+    // Admin is granted only via assignSystemRole, never self-assigned.
+    if (role === "admin") throw new ConvexError({ code: "forbidden" });
 
     const user = await ctx.db
       .query("users")
@@ -200,6 +202,9 @@ export const addRoleToMe = mutation({
       });
       return { created: true, id };
     }
+
+    // An admin filling in a host/guest profile stays admin.
+    if (user.role === "admin") return { updated: false, userId: user._id };
 
     await ctx.db.patch(user._id, { role });
 
@@ -238,8 +243,10 @@ export const assignSystemRole = mutation({
       throw new ConvexError({ code: "forbidden" });
     }
 
+    // An admin is always verified (and never blocked).
     await ctx.db.patch(targetUser._id, {
       role: args.role,
+      ...(args.role === "admin" && { isVerified: true, isBlocked: false }),
     });
 
     return null;
@@ -420,6 +427,10 @@ export const blockUser = mutation({
 
     const targetUser = await ctx.db.get(userId);
     if (!targetUser) throw new ConvexError({ code: "userNotFound" });
+    // Admins have no restrictions: they can't be blocked.
+    if (targetUser.role === "admin") {
+      throw new ConvexError({ code: "forbidden" });
+    }
 
     await ctx.db.patch(userId, { isBlocked: blocked });
 

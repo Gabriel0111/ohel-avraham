@@ -23,6 +23,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { formatFullDate } from "@/lib/format-date";
 
 function getInitials(name?: string) {
   if (!name) return "?";
@@ -32,13 +33,6 @@ function getInitials(name?: string) {
     .join("")
     .toUpperCase()
     .slice(0, 2);
-}
-
-function formatDate(ms: number, lang: string) {
-  return new Date(ms).toLocaleDateString(
-    lang === "fr" ? "fr-FR" : lang === "he" ? "he-IL" : "en-US",
-    { weekday: "short", day: "2-digit", month: "long", year: "numeric" },
-  );
 }
 
 // Button + dialog wrapper for the guest search: shows the count of past
@@ -174,7 +168,7 @@ export function GuestVisitHistory({
                     {v.hostName ?? "—"}
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    {t.requests.hostedOn} {formatDate(v.date, lang)}
+                    {t.requests.hostedOn} {formatFullDate(v.date, lang)}
                   </p>
                 </div>
                 {/* Contact buttons — PreferenceToggle sizing (the edit-mode

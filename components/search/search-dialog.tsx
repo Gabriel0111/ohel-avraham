@@ -35,6 +35,7 @@ import dynamic from "next/dynamic";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { LanguageSelect } from "@/components/ui/language-select";
 import Link from "next/link";
+import { isVerifiedAccount } from "@/convex/helpers/canAccessRole";
 
 const HostMapGoogle = dynamic(
   () =>
@@ -134,7 +135,7 @@ function HostSearchDialog({ open, onOpenChange }: SearchDialogProps) {
     isAuthenticated && isRegistrationIncomplete(currentUser?.role);
   const isAnonymous = currentUser === null;
   // Sending a hosting request additionally requires an admin-verified account.
-  const isVerified = currentUser?.isVerified === true;
+  const isVerified = isVerifiedAccount(currentUser);
   const isLoading = hosts === undefined || currentUser === undefined;
 
   const allHosts = useMemo(() => hosts ?? [], [hosts]);

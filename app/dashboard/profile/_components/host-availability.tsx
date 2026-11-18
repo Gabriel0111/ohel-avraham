@@ -5,7 +5,6 @@ import { useMutation } from "convex/react";
 import { api } from "@/convex/_generated/api";
 import type { Doc } from "@/convex/_generated/dataModel";
 import { endOfDay, format, startOfDay } from "date-fns";
-import { enUS, fr, he } from "date-fns/locale";
 import type { DateRange } from "react-day-picker";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -23,6 +22,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { CalendarIcon, CircleCheck, CircleSlash, Power, PowerOff } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useT } from "@/lib/i18n/context";
+import { dateFnsLocale, formatFullDate } from "@/lib/format-date";
 
 export function HostAvailability({ host }: { host: Doc<"hosts"> }) {
   const { t, lang } = useT();
@@ -59,10 +59,14 @@ export function HostAvailability({ host }: { host: Doc<"hosts"> }) {
     host.isAvailable === false && (until == null || until >= now);
 
   // Localize month/weekday names and formatted dates with the active language.
-  const dateLocale = lang === "fr" ? fr : lang === "he" ? he : enUS;
+  const dateLocale = dateFnsLocale(lang);
   const dateFmt = lang === "fr" ? "dd MMM yyyy" : "PP";
-  const fmt = (ms: number) =>
-    format(new Date(ms), dateFmt, { locale: dateLocale });
+  // Hebrew: the Israeli full form ("יום א׳ 18 בספטמבר 2026").
+  const fmtDate = (d: Date) =>
+    lang === "he"
+      ? formatFullDate(d.getTime(), lang)
+      : format(d, dateFmt, { locale: dateLocale });
+  const fmt = (ms: number) => fmtDate(new Date(ms));
 
   // Discard any in-progress selection when the dialog closes, so reopening it
   // never shows a stale range that was never confirmed.
@@ -256,8 +260,8 @@ export function HostAvailability({ host }: { host: Doc<"hosts"> }) {
               <CalendarIcon className="size-3.5 shrink-0" />
               {range?.from
                 ? range.to
-                  ? `${format(range.from, dateFmt, { locale: dateLocale })} → ${format(range.to, dateFmt, { locale: dateLocale })}`
-                  : format(range.from, dateFmt, { locale: dateLocale })
+                  ? `${fmtDate(range.from)} → ${fmtDate(range.to)}`
+                  : fmtDate(range.from)
                 : t.hostProfile.selectPeriod}
             </p>
           </div>

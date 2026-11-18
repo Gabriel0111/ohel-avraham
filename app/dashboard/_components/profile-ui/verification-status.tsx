@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { CheckCircle2, Clock, ShieldCheck } from "lucide-react";
 import { EnumPill } from "@/components/ui/enum-pill";
 import { useT } from "@/lib/i18n/context";
+import { formatFullDate } from "@/lib/format-date";
 
 interface VerificationStatusProps {
   isVerified: boolean;
@@ -38,10 +39,12 @@ export const VerificationStatus = ({
   }, [isVerified, verifiedAt, reduce]);
 
   const verifiedDate = verifiedAt
-    ? new Date(verifiedAt).toLocaleDateString(
-        lang === "he" ? "he-IL" : lang === "fr" ? "fr-FR" : "en-GB",
-        { day: "numeric", month: "short", year: "numeric" },
-      )
+    ? lang === "he"
+      ? formatFullDate(verifiedAt, lang)
+      : new Date(verifiedAt).toLocaleDateString(
+          lang === "fr" ? "fr-FR" : "en-GB",
+          { day: "numeric", month: "short", year: "numeric" },
+        )
     : null;
 
   return (

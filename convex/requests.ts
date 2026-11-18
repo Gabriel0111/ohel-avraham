@@ -9,6 +9,7 @@ import { internal } from "./_generated/api";
 import { RequestStatusV } from "./validators/request";
 import type { Doc } from "./_generated/dataModel";
 import { extractLocation } from "./hosts";
+import { isVerifiedAccount } from "./helpers/canAccessRole";
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -57,9 +58,9 @@ export const createRequest = mutation({
     if (!identity) throw new ConvexError({ code: "unauthorized" });
     const guestAuthUserId = identity.subject;
 
-    // Only verified accounts may ask to be hosted.
+    // Only verified accounts (or admins) may ask to be hosted.
     const guestUser = await getUserByAuthId(ctx, guestAuthUserId);
-    if (!guestUser?.isVerified) {
+    if (!isVerifiedAccount(guestUser)) {
       throw new ConvexError({ code: "notVerified" });
     }
 
@@ -135,9 +136,9 @@ export const createInvitation = mutation({
     if (!identity) throw new ConvexError({ code: "unauthorized" });
     const hostAuthUserId = identity.subject;
 
-    // Only verified hosts may invite.
+    // Only verified hosts (or admins) may invite.
     const hostUser = await getUserByAuthId(ctx, hostAuthUserId);
-    if (!hostUser?.isVerified) {
+    if (!isVerifiedAccount(hostUser)) {
       throw new ConvexError({ code: "notVerified" });
     }
 
@@ -508,9 +509,13 @@ export const getGuestVisitHistory = query({
 
     const request = await ctx.db.get(args.requestId);
     if (!request) throw new ConvexError({ code: "requestNotFound" });
-    // Only the host of this thread may check this guest's references.
+    // Only the host of this thread (or an admin) may check this guest's
+    // references.
     if (request.hostAuthUserId !== identity.subject) {
-      throw new ConvexError({ code: "forbidden" });
+      const viewer = await getUserByAuthId(ctx, identity.subject);
+      if (viewer?.role !== "admin") {
+        throw new ConvexError({ code: "forbidden" });
+      }
     }
 
     return buildVisitHistory(ctx, request.guestAuthUserId);
@@ -528,7 +533,8 @@ export const getGuestVisitHistoryByGuestId = query({
 
     const viewer = await getUserByAuthId(ctx, identity.subject);
     const isHost = viewer?.role === "host" || viewer?.role === "guest:host";
-    if (!viewer?.isVerified || !isHost) {
+    const isAdmin = viewer?.role === "admin";
+    if (!isAdmin && (!isVerifiedAccount(viewer) || !isHost)) {
       throw new ConvexError({ code: "forbidden" });
     }
 

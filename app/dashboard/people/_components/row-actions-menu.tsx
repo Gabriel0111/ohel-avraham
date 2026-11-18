@@ -38,6 +38,7 @@ export function RowActionsMenu({
 }) {
   const { t } = useT();
   const canVerify = role !== "admin" && !isVerified;
+  const canBlock = role !== "admin";
   const isBusy = blocking === userId || verifying === userId;
 
   return (
@@ -69,24 +70,29 @@ export function RowActionsMenu({
             <DropdownMenuSeparator />
           </>
         )}
-        {isBlocked ? (
-          <DropdownMenuItem
-            onClick={() => onBlock(userId, false)}
-            className="gap-2 cursor-pointer"
-          >
-            <ShieldOff className="size-3.5 text-green-600" />
-            {t.people.unblock}
-          </DropdownMenuItem>
-        ) : (
-          <DropdownMenuItem
-            onClick={() => onBlock(userId, true)}
-            className="gap-2 cursor-pointer text-amber-600 focus:text-amber-600 focus:bg-amber-50 dark:focus:bg-amber-950/20"
-          >
-            <Ban className="size-3.5 text-amber-600" />
-            {t.people.block}
-          </DropdownMenuItem>
+        {/* Admins have no restrictions: they can't be blocked. */}
+        {canBlock && (
+          <>
+            {isBlocked ? (
+              <DropdownMenuItem
+                onClick={() => onBlock(userId, false)}
+                className="gap-2 cursor-pointer"
+              >
+                <ShieldOff className="size-3.5 text-green-600" />
+                {t.people.unblock}
+              </DropdownMenuItem>
+            ) : (
+              <DropdownMenuItem
+                onClick={() => onBlock(userId, true)}
+                className="gap-2 cursor-pointer text-amber-600 focus:text-amber-600 focus:bg-amber-50 dark:focus:bg-amber-950/20"
+              >
+                <Ban className="size-3.5 text-amber-600" />
+                {t.people.block}
+              </DropdownMenuItem>
+            )}
+            <DropdownMenuSeparator />
+          </>
         )}
-        <DropdownMenuSeparator />
         <DropdownMenuItem
           onClick={() => onDelete({ authUserId, name })}
           className="gap-2 cursor-pointer text-destructive focus:text-destructive focus:bg-destructive/10"

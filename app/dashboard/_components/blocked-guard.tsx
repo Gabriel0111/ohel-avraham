@@ -5,12 +5,13 @@ import { api } from "@/convex/_generated/api";
 import { Ban } from "lucide-react";
 import { type ReactNode } from "react";
 import { useT } from "@/lib/i18n/context";
+import { isBlockedAccount } from "@/convex/helpers/canAccessRole";
 
 export function BlockedGuard({ children }: { children: ReactNode }) {
   const user = useQuery(api.users.getCurrentUser);
   const { t } = useT();
 
-  if (user?.isBlocked) {
+  if (isBlockedAccount(user)) {
     return (
       <div className="flex flex-col items-center justify-center flex-1 py-24 gap-6 text-center">
         <div className="size-20 rounded-full bg-destructive/10 flex items-center justify-center ring-4 ring-destructive/5">

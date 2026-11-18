@@ -13,6 +13,8 @@ import {
 } from "react-day-picker"
 
 import { cn } from "@/lib/utils"
+import { dateFnsLocale } from "@/lib/format-date"
+import { useT } from "@/lib/i18n/context"
 import { Button, buttonVariants } from "@/components/ui/button"
 
 function Calendar({
@@ -28,9 +30,14 @@ function Calendar({
   buttonVariant?: React.ComponentProps<typeof Button>["variant"]
 }) {
   const defaultClassNames = getDefaultClassNames()
+  // Default to the app language (month/weekday names, week start) so
+  // every calendar is localized without each call site passing a locale.
+  const { lang } = useT()
+  const locale = props.locale ?? dateFnsLocale(lang)
 
   return (
     <DayPicker
+      locale={locale}
       showOutsideDays={showOutsideDays}
       className={cn(
         "bg-background group/calendar p-3 [--cell-size:--spacing(8)] [[data-slot=card-content]_&]:bg-transparent [[data-slot=popover-content]_&]:bg-transparent",
@@ -41,7 +48,7 @@ function Calendar({
       captionLayout={captionLayout}
       formatters={{
         formatMonthDropdown: (date) =>
-          date.toLocaleString("default", { month: "short" }),
+          date.toLocaleString(locale.code, { month: "short" }),
         ...formatters,
       }}
       classNames={{

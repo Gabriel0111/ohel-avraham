@@ -318,6 +318,9 @@ const en: LegalContent = {
         heading: "Advertising and analytics",
         blocks: [
           { p: "We do not use advertising cookies or third-party analytics cookies." },
+          {
+            p: "To count visits, we store a random anonymous identifier in your browser's local storage (not a cookie). It contains no personal data, is not linked to your account, and is renewed every 90 days. We only use it to compute aggregated visitor counts.",
+          },
         ],
       },
       {
@@ -640,6 +643,9 @@ const fr: LegalContent = {
           {
             p: "Nous n'utilisons pas de cookies publicitaires ni de cookies de mesure d'audience tiers.",
           },
+          {
+            p: "Pour compter les visites, nous enregistrons un identifiant aléatoire et anonyme dans le stockage local de votre navigateur (ce n'est pas un cookie). Il ne contient aucune donnée personnelle, n'est pas lié à votre compte et est renouvelé tous les 90 jours. Il sert uniquement à calculer des statistiques de fréquentation agrégées.",
+          },
         ],
       },
       {
@@ -960,6 +966,9 @@ const he: LegalContent = {
         heading: "פרסום ואנליטיקה",
         blocks: [
           { p: "איננו משתמשים בעוגיות פרסום או בעוגיות אנליטיקה של צד שלישי." },
+          {
+            p: "לצורך ספירת ביקורים, אנו שומרים מזהה אקראי ואנונימי באחסון המקומי של הדפדפן שלכם (זו אינה עוגייה). הוא אינו מכיל מידע אישי, אינו מקושר לחשבון שלכם ומתחדש כל 90 יום. הוא משמש אך ורק לחישוב סטטיסטיקות ביקורים מצטברות.",
+          },
         ],
       },
       {

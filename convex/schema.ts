@@ -1,6 +1,6 @@
 import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
-import { SystemRole, UILanguage } from "./enums";
+import { SystemRole, UILanguage, VisitPeriod } from "./enums";
 import { GuestFields } from "./validators/guest";
 import { HostFields } from "./validators/host";
 import { RequestFields } from "./validators/request";
@@ -62,4 +62,40 @@ export default defineSchema({
     .index("by_guest_host", ["guestAuthUserId", "hostAuthUserId"])
     // Latest accepted match for the public hero teaser, ordered by response time.
     .index("by_status_respondedAt", ["status", "respondedAt"]),
+
+  // Visitor analytics (admin stats page), see convex/analytics.ts.
+  // `visitorId` is a random anonymous id kept in the browser's localStorage.
+  // High-churn heartbeat: one doc per visitor, `lastSeen` drives "online now".
+  presence: defineTable({
+    visitorId: v.string(),
+    // Signed in or not — never the account itself, so the id stays anonymous.
+    // Optional only while legacy rows (with `authUserId`) exist: they are
+    // replaced on the next heartbeat or purged by the daily cleanup, after
+    // which both can be narrowed (isMember required, authUserId removed).
+    isMember: v.optional(v.boolean()),
+    authUserId: v.optional(v.string()),
+    lastSeen: v.number(),
+  })
+    .index("by_visitorId", ["visitorId"])
+    .index("by_lastSeen", ["lastSeen"]),
+
+  // Aggregated counters per hour (UTC hour start) and per Israel calendar day
+  // (ms of Israel midnight).
+  visitStats: defineTable({
+    period: VisitPeriod,
+    start: v.number(),
+    visitors: v.number(),
+    members: v.number(),
+    pageViews: v.number(),
+  }).index("by_period_and_start", ["period", "start"]),
+
+  // Dedupe for unique visitors per bucket; purged after 2 days.
+  visitorSeen: defineTable({
+    visitorId: v.string(),
+    period: VisitPeriod,
+    start: v.number(),
+    isMember: v.boolean(),
+  })
+    .index("by_visitorId_and_period_and_start", ["visitorId", "period", "start"])
+    .index("by_start", ["start"]),
 });

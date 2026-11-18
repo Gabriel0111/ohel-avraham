@@ -1,3 +1,6 @@
+import type { Language } from "@/lib/i18n/translations";
+import { dateLocaleTag, formatFullDate } from "@/lib/format-date";
+
 export function getInitials(name?: string) {
   if (!name) return "?";
   return name
@@ -8,8 +11,10 @@ export function getInitials(name?: string) {
     .slice(0, 2);
 }
 
-export function formatDate(timestamp: number) {
-  return new Date(timestamp).toLocaleDateString("fr-FR", {
+export function formatDate(timestamp: number, lang: Language) {
+  // Hebrew: the Israeli full form ("יום א׳ 18 בספטמבר 2026").
+  if (lang === "he") return formatFullDate(timestamp, lang);
+  return new Date(timestamp).toLocaleDateString(dateLocaleTag(lang), {
     day: "2-digit",
     month: "short",
     year: "numeric",
