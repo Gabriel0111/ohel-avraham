@@ -3,6 +3,7 @@
 import { internalAction } from "./_generated/server";
 import { v } from "convex/values";
 import { renderEmail, type EmailPayload } from "../lib/emails/templates";
+import { isPhoneLoginEmail } from "../lib/phone-login";
 
 // Templates live in lib/emails/templates.tsx so the Next.js preview page
 // (app/dev/emails) renders the exact same components this action sends.
@@ -20,6 +21,8 @@ export const sendEmail = internalAction({
   handler: async (_ctx, args) => {
     const apiKey = process.env.RESEND_API_KEY;
     if (!apiKey) return null;
+    // Phone-only users have a synthetic, unreachable address.
+    if (isPhoneLoginEmail(args.to)) return null;
 
     const html = await renderEmail(args.payload as EmailPayload);
 

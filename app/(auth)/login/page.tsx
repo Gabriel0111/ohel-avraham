@@ -37,6 +37,7 @@ import GoogleIcon from "@/components/icons/google";
 import { cn } from "@/lib/utils";
 import { useErrorMessage, useT } from "@/lib/i18n/context";
 import { useAuth } from "@/app/ConvexClientProvider";
+import { toPhoneLoginEmail } from "@/lib/phone-login";
 
 function VerifyEmailNotice() {
   const { t } = useT();
@@ -109,7 +110,7 @@ const LoginPage = () => {
   const handleSubmit = ({ email, password }: SignInSchema) => {
     startEmail(async () => {
       await authClient.signIn.email({
-        email,
+        email: toPhoneLoginEmail(email) ?? email,
         password,
         fetchOptions: {
           onSuccess: () => {
@@ -162,7 +163,10 @@ const LoginPage = () => {
                     <InputGroupInput
                       id="email"
                       placeholder="avraham.avinu@gmail.com"
-                      type="email"
+                      // "text", not "email": the field also accepts a phone
+                      // number, which native email validation would block.
+                      type="text"
+                      inputMode="email"
                       dir="ltr"
                       autoComplete="email"
                       aria-invalid={fieldState.invalid}
