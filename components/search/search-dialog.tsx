@@ -218,7 +218,7 @@ function HostSearchDialog({ open, onOpenChange }: SearchDialogProps) {
         showCloseButton
       >
         {/* Header — gradient accent (host = sky, cohérent avec le dashboard) */}
-        <DialogHeader className="relative bg-gradient-to-b from-primary/8 to-transparent px-6 pt-6 pb-4 shrink-0 text-start border-b border-border/50">
+        <DialogHeader className="relative px-6 pt-6 pb-4 shrink-0 text-start border-b border-border/50">
           <div className="flex items-center gap-3">
             <div className="size-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 ring-1 ring-primary/15">
               <MapPin className="size-5 text-primary" />
@@ -437,7 +437,7 @@ function HostSearchDialog({ open, onOpenChange }: SearchDialogProps) {
                     </Button>
                   ) : (
                     <div className="flex items-center gap-1.5 shrink-0 text-xs text-muted-foreground max-w-[55%] text-end">
-                      <ShieldAlert className="size-4 shrink-0 text-amber-500" />
+                      <ShieldAlert className="size-4 shrink-0 text-warning" />
                       <span>{t.requests.notVerifiedHint}</span>
                     </div>
                   )}

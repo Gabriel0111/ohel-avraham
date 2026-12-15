@@ -1,7 +1,7 @@
 import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
 import { SystemRole, UILanguage, VisitPeriod } from "./enums";
-import { GuestFields } from "./validators/guest";
+import { GuestDocFields } from "./validators/guest";
 import { HostFields } from "./validators/host";
 import { RequestFields } from "./validators/request";
 
@@ -44,7 +44,7 @@ export default defineSchema({
 
   guests: defineTable({
     authUserId: v.string(),
-    ...GuestFields,
+    ...GuestDocFields,
   })
     .index("by_authUserId", ["authUserId"])
     .index("by_region", ["region"])

@@ -3,7 +3,6 @@
 import { useMutation, useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api";
 import { Spinner } from "@/components/ui/spinner";
-import { Card, CardContent } from "@/components/ui/card";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -14,7 +13,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { Home, Users, ShieldAlert, Clock, Trash2 } from "lucide-react";
+import { Home, Users, ShieldAlert, Trash2 } from "lucide-react";
 import { useState, useMemo, useCallback, useEffect } from "react";
 import {
   useReactTable,
@@ -328,9 +327,7 @@ export default function PeoplePage() {
   if (!currentUser || currentUser.role !== "admin") {
     return (
       <div className="flex flex-col items-center justify-center flex-1 py-20 gap-4 text-center">
-        <div className="size-14 rounded-full bg-destructive/10 flex items-center justify-center">
-          <ShieldAlert className="size-6 text-destructive" />
-        </div>
+        <ShieldAlert className="size-6 text-destructive" />
         <div className="space-y-1">
           <p className="font-semibold text-foreground">
             {t.people.accessDenied}
@@ -353,61 +350,6 @@ export default function PeoplePage() {
       <PageHeader title={t.people.title} subtitle={t.people.adminDesc} />
 
       <div className="flex flex-col gap-6">
-        {/* Stat cards */}
-        <div className="grid grid-cols-2 gap-3">
-          <Card className="border-border/60">
-            <CardContent>
-              <div className="flex items-start justify-between">
-                <div>
-                  <p className="text-xs font-medium text-muted-foreground mb-1">
-                    {t.people.totalHosts}
-                  </p>
-                  <p className="text-3xl font-bold text-foreground tabular-nums">
-                    {allHosts?.length ?? 0}
-                  </p>
-                </div>
-                <div className="size-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-                  <Home className="size-5 text-primary" />
-                </div>
-              </div>
-              {unverifiedCount > 0 && (
-                <div className="mt-2 flex items-center gap-1.5">
-                  <Clock className="size-3 text-amber-500" />
-                  <span className="text-xs text-amber-600 dark:text-amber-400 font-medium">
-                    {unverifiedCount} {t.people.unverified.toLowerCase()}
-                  </span>
-                </div>
-              )}
-            </CardContent>
-          </Card>
-
-          <Card className="border-border/60">
-            <CardContent>
-              <div className="flex items-start justify-between">
-                <div>
-                  <p className="text-xs font-medium text-muted-foreground mb-1">
-                    {t.people.totalGuests}
-                  </p>
-                  <p className="text-3xl font-bold text-foreground tabular-nums">
-                    {allGuests?.length ?? 0}
-                  </p>
-                </div>
-                <div className="size-10 rounded-xl bg-amber-500/10 flex items-center justify-center shrink-0">
-                  <Users className="size-5 text-amber-600" />
-                </div>
-              </div>
-              {guestUnverifiedCount > 0 && (
-                <div className="mt-2 flex items-center gap-1.5">
-                  <Clock className="size-3 text-amber-500" />
-                  <span className="text-xs text-amber-600 dark:text-amber-400 font-medium">
-                    {guestUnverifiedCount} {t.people.unverified.toLowerCase()}
-                  </span>
-                </div>
-              )}
-            </CardContent>
-          </Card>
-        </div>
-
         {/* Controls row */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           {/* Segment control */}
@@ -426,9 +368,7 @@ export default function PeoplePage() {
               <span
                 className={cn(
                   "tabular-nums text-[11px] px-1.5 py-0.5 rounded-full font-bold",
-                  activeTab === "hosts"
-                    ? "bg-primary/10 text-primary"
-                    : "bg-muted-foreground/10 text-muted-foreground",
+                  "bg-muted-foreground/10 text-muted-foreground",
                 )}
               >
                 {allHosts?.length ?? 0}
@@ -448,9 +388,7 @@ export default function PeoplePage() {
               <span
                 className={cn(
                   "tabular-nums text-[11px] px-1.5 py-0.5 rounded-full font-bold",
-                  activeTab === "guests"
-                    ? "bg-amber-500/10 text-amber-600"
-                    : "bg-muted-foreground/10 text-muted-foreground",
+                  "bg-muted-foreground/10 text-muted-foreground",
                 )}
               >
                 {allGuests?.length ?? 0}
@@ -471,6 +409,11 @@ export default function PeoplePage() {
                 className="text-sm cursor-pointer"
               >
                 {t.people.showUnverifiedOnly}
+                {(activeTab === "hosts" ? unverifiedCount : guestUnverifiedCount) > 0 && (
+                  <span className="ms-1.5 tabular-nums font-medium text-warning">
+                    ({activeTab === "hosts" ? unverifiedCount : guestUnverifiedCount})
+                  </span>
+                )}
               </Label>
             </div>
           )}
@@ -572,7 +515,7 @@ export default function PeoplePage() {
                 onClick={handleDeleteConfirmed}
                 className="bg-destructive text-white hover:bg-destructive/90"
               >
-                <Trash2 className="size-4 mr-2" />
+                <Trash2 className="size-4 me-2" />
                 {t.people.deleteUser}
               </AlertDialogAction>
             </AlertDialogFooter>
@@ -603,7 +546,7 @@ export default function PeoplePage() {
                 onClick={handleBulkDeleteConfirmed}
                 className="bg-destructive text-white hover:bg-destructive/90"
               >
-                <Trash2 className="size-4 mr-2" />
+                <Trash2 className="size-4 me-2" />
                 {t.people.bulkDelete}
               </AlertDialogAction>
             </AlertDialogFooter>

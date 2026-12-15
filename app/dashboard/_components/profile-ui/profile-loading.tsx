@@ -56,7 +56,7 @@ export const ProfileLoading = () => (
             key={i}
             className="flex items-center py-4 border-b border-border/50 last:border-0"
           >
-            <Skeleton className="size-5 w-10 shrink-0 mr-4" /> {/* Icon */}
+            <Skeleton className="size-5 w-10 shrink-0 me-4" /> {/* Icon */}
             <Skeleton className="h-4 w-24 grow" /> {/* Label */}
             <Skeleton className="h-4 w-32" /> {/* Value */}
           </div>

@@ -8,7 +8,7 @@ import { canAccess } from "./helpers/canAccessRole";
 import { authComponent } from "./auth";
 import { deleteUserData } from "./helpers/deleteUserData";
 import { HostFields } from "./validators/host";
-import { GuestFields } from "./validators/guest";
+import { GuestDocFields } from "./validators/guest";
 
 // ─── Document validators (used for `returns:`) ────────────────────────────────
 // These must mirror the schema exactly — `returns` validators are enforced at
@@ -44,7 +44,7 @@ const GuestDoc = v.object({
   _id: v.id("guests"),
   _creationTime: v.number(),
   authUserId: v.string(),
-  ...GuestFields,
+  ...GuestDocFields,
 });
 
 export const getCurrentUser = query({

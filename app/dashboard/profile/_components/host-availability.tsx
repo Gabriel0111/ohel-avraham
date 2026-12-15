@@ -117,34 +117,20 @@ export function HostAvailability({ host }: { host: Doc<"hosts"> }) {
   return (
     <div
       className={cn(
-        "flex items-center justify-between gap-3 rounded-xl border p-3",
-        isAvailable
-          ? "border-green-500/20 bg-gradient-to-br from-green-500/10 to-transparent"
-          : "border-destructive/25 bg-gradient-to-br from-destructive/10 to-transparent",
+        "flex items-center justify-between gap-3",
       )}
     >
       <div className="flex items-center gap-3 min-w-0">
-        <div
-          className={cn(
-            "flex size-9 items-center justify-center rounded-full shrink-0",
-            isAvailable
-              ? "bg-green-500/15 text-green-600"
-              : "bg-destructive/15 text-destructive",
-          )}
-        >
-          {isAvailable ? (
-            <CircleCheck className="size-4" />
-          ) : (
-            <CircleSlash className="size-4" />
-          )}
-        </div>
+        {isAvailable ? (
+          <CircleCheck className="size-5 shrink-0 text-success" />
+        ) : (
+          <CircleSlash className="size-5 shrink-0 text-destructive" />
+        )}
         <div className="min-w-0">
           <p
             className={cn(
               "text-sm font-semibold",
-              isAvailable
-                ? "text-green-700 dark:text-green-400"
-                : "text-destructive",
+              isAvailable ? "text-success" : "text-destructive",
             )}
           >
             {isAvailable ? t.hostProfile.available : t.hostProfile.unavailable}

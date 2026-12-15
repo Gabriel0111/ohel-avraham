@@ -16,7 +16,6 @@ export const translations = {
       signOut: "Sign Out",
       menu: "Menu",
       dashboard: "Dashboard",
-      aboutUs: "About us",
       account: "Account",
       communityProfile: "Community",
       people: "People",
@@ -211,7 +210,6 @@ export const translations = {
       description:
         "Ohel Avraham connects hosts who open their homes for Shabbat meals with guests looking for a warm, meaningful experience. No one should eat alone.",
       getStarted: "Get Started",
-      learnMore: "Learn More",
       illustration: {
         latestMatch: "Latest accepted invitation",
         hostLabel: "Host",
@@ -462,6 +460,8 @@ export const translations = {
       requestNotPending: "This request has already been handled.",
       notVerified:
         "Your account is awaiting verification before you can send a request.",
+      phoneRequired:
+        "Please add a valid phone number to your profile first.",
       profileCreateFailed: "We couldn't create your profile. Please try again.",
       unexpected: "An unexpected error occurred, please try again.",
     },
@@ -551,6 +551,8 @@ export const translations = {
       preferredRegion: "Preferred Region",
       preferredRegionDesc: "The area where you are looking for a host.",
       noProfileFound: "No guest profile found.",
+      phoneDesc: "Shared with your host once a visit is confirmed.",
+      phoneMissing: "Add your phone number: it is required to send or accept a request.",
       genderDesc: "Helps hosts prepare a fitting welcome.",
       bioNotes: "Bio & Notes",
       bioNotesDesc: "Share a bit about yourself or special needs.",
@@ -753,7 +755,6 @@ export const translations = {
       signOut: "Se déconnecter",
       menu: "Menu",
       dashboard: "Tableau de bord",
-      aboutUs: "À propos",
       account: "Compte",
       communityProfile: "Communauté",
       people: "Membres",
@@ -952,7 +953,6 @@ export const translations = {
       description:
         "Ohel Avraham met en relation des hôtes qui ouvrent leur maison pour les repas de Chabbat avec des invités à la recherche d'une expérience chaleureuse et enrichissante. Personne ne devrait manger seul.",
       getStarted: "Commencer",
-      learnMore: "En savoir plus",
       illustration: {
         latestMatch: "Dernière invitation acceptée",
         hostLabel: "Hôte",
@@ -1212,6 +1212,8 @@ export const translations = {
       requestNotPending: "Cette demande a déjà été traitée.",
       notVerified:
         "Votre compte est en attente de validation avant de pouvoir envoyer une demande.",
+      phoneRequired:
+        "Veuillez d'abord ajouter un numéro de téléphone valide à votre profil.",
       profileCreateFailed:
         "Impossible de créer votre profil. Veuillez réessayer.",
       unexpected: "Une erreur inattendue est survenue, veuillez réessayer.",
@@ -1303,6 +1305,8 @@ export const translations = {
       preferredRegion: "Région préférée",
       preferredRegionDesc: "La zone où vous cherchez un hôte.",
       noProfileFound: "Aucun profil invité trouvé.",
+      phoneDesc: "Communiqué à votre hôte une fois la visite confirmée.",
+      phoneMissing: "Ajoutez votre numéro de téléphone : il est obligatoire pour envoyer ou accepter une demande.",
       genderDesc: "Aide les hôtes à préparer un accueil adapté.",
       bioNotes: "Bio & Notes",
       bioNotesDesc: "Partagez un peu sur vous ou vos besoins particuliers.",
@@ -1514,7 +1518,6 @@ export const translations = {
       signOut: "התנתק",
       menu: "תפריט",
       dashboard: "לוח בקרה",
-      aboutUs: "אודות",
       account: "חשבון",
       communityProfile: "קהילה",
       people: "אנשים",
@@ -1706,7 +1709,6 @@ export const translations = {
       description:
         "אוהל אברהם מחבר בין מארחים שפותחים את בתיהם לארוחות שבת לבין אורחים המחפשים חוויה חמה ומשמעותית. אף אחד לא צריך לאכול לבד.",
       getStarted: "בואו נתחיל",
-      learnMore: "קרא עוד",
       illustration: {
         latestMatch: "ההזמנה האחרונה שאושרה",
         hostLabel: "מארח",
@@ -1951,6 +1953,7 @@ export const translations = {
       requestNotFound: "הבקשה לא נמצאה.",
       requestNotPending: "הבקשה כבר טופלה.",
       notVerified: "החשבון שלך ממתין לאימות לפני שליחת בקשה.",
+      phoneRequired: "יש להוסיף מספר טלפון תקין לפרופיל שלך.",
       profileCreateFailed: "לא הצלחנו ליצור את הפרופיל שלך. נסה שוב.",
       unexpected: "אירעה שגיאה בלתי צפויה, נסה שוב.",
     },
@@ -2035,6 +2038,8 @@ export const translations = {
       preferredRegion: "אזור מועדף",
       preferredRegionDesc: "האזור שבו אתה מחפש מארח.",
       noProfileFound: "לא נמצא פרופיל אורח.",
+      phoneDesc: "יימסר למארח לאחר אישור הביקור.",
+      phoneMissing: "הוסיפו מספר טלפון: הוא נדרש כדי לשלוח או לאשר בקשה.",
       genderDesc: "עוזר למארחים להתכונן לקבלת פנים מתאימה.",
       bioNotes: "ביוגרפיה והערות",
       bioNotesDesc: "שתף קצת על עצמך או על צרכים מיוחדים.",

@@ -24,12 +24,7 @@ import { Accessibility, BookOpen, Music, Phone, X } from "lucide-react";
 import { buildHostSchema, HostType } from "@/app/schemas/host";
 import AutocompleteAddress from "@/components/layout/autocomplete-address";
 import { toast } from "sonner";
-import * as RPNInput from "react-phone-number-input";
-import {
-  CountrySelect,
-  FlagComponent,
-  PhoneInput,
-} from "@/app/(auth)/_components/phone-number-comps";
+import { PhoneNumberInput } from "@/app/(auth)/_components/phone-number-comps";
 import { EmptyProfile } from "@/app/dashboard/_components/profile-ui/empty-profile";
 import { HostAvailability } from "./host-availability";
 import { SettingsRow } from "../../_components/profile-ui/settings-row";
@@ -39,7 +34,7 @@ import {
   ContactLink,
   MapLink,
 } from "@/app/dashboard/_components/profile-ui/map-link";
-import { formatPhone } from "@/lib/format-phone";
+import { PhoneNumber } from "@/components/ui/phone-number";
 import { SECTORS } from "@/app/enums/sector";
 import { ETHNICITIES } from "@/app/enums/ethnicity";
 import { FieldError, FieldLabel } from "@/components/ui/field";
@@ -121,7 +116,7 @@ export function HostProfileCard({ hostData }: HostProfileCardProps) {
               onClick={form.handleSubmit(handleSave)}
               disabled={isSaving}
             >
-              {isSaving && <Spinner className="mr-2 border-background/30" />}
+              {isSaving && <Spinner className="me-2 border-background/30" />}
               {t.common.save}
             </Button>
           </div>
@@ -194,26 +189,18 @@ export function HostProfileCard({ hostData }: HostProfileCardProps) {
               name="phoneNumber"
               control={form.control}
               render={({ field }) => (
-                <div className="w-full">
-                  <RPNInput.default
-                    defaultCountry="IL"
-                    className="flex rounded-md border-none"
-                    international
-                    flagComponent={FlagComponent}
-                    countrySelectComponent={CountrySelect}
-                    inputComponent={PhoneInput}
-                    value={field.value}
-                    onChange={field.onChange}
-                  />
-                </div>
+                <PhoneNumberInput
+                  value={field.value}
+                  onChange={field.onChange}
+                  onBlur={field.onBlur}
+                />
               )}
             />
           ) : (
             <ContactLink
               href={`tel:${hostData.phoneNumber}`}
               icon={Phone}
-              tone="blue"
-              label={formatPhone(hostData.phoneNumber)}
+              label={<PhoneNumber value={hostData.phoneNumber} />}
             />
           )}
         </SettingsRow>

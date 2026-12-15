@@ -103,7 +103,7 @@ export function EditIdentity({ user, onDone, onCancel }: EditIdentityProps) {
             {t.common.cancel}
           </Button>
           <Button size="sm" onClick={handleSave} disabled={isSaving}>
-            {isSaving && <Spinner className="mr-1 border-background/30" />}
+            {isSaving && <Spinner className="me-1 border-background/30" />}
             {t.profile.saveIdentity}
           </Button>
         </div>

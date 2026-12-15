@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useState, type ComponentType } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api";
-import { Activity, Eye, ShieldAlert, UserCheck, Users } from "lucide-react";
+import { ShieldAlert } from "lucide-react";
 import { Spinner } from "@/components/ui/spinner";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -43,25 +43,22 @@ function StatTile({
   label,
   value,
   detail,
-  icon: Icon,
   live,
 }: {
   label: string;
   value: number;
   detail?: string;
-  icon: ComponentType<{ className?: string }>;
   live?: boolean;
 }) {
   return (
-    <Card className="border-border/60">
+    <Card>
       <CardContent>
-        <div className="flex items-start justify-between gap-2">
-          <div className="min-w-0">
+        <div className="min-w-0">
             <p className="text-xs font-medium text-muted-foreground mb-1 flex items-center gap-1.5">
               {live && (
                 <span className="relative flex size-2">
-                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-green-500 opacity-60 motion-reduce:animate-none" />
-                  <span className="relative inline-flex size-2 rounded-full bg-green-500" />
+                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-60 motion-reduce:animate-none" />
+                  <span className="relative inline-flex size-2 rounded-full bg-success" />
                 </span>
               )}
               {label}
@@ -72,10 +69,6 @@ function StatTile({
             {detail && (
               <p className="mt-1 text-xs text-muted-foreground">{detail}</p>
             )}
-          </div>
-          <div className="size-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-            <Icon className="size-5 text-primary" />
-          </div>
         </div>
       </CardContent>
     </Card>
@@ -188,9 +181,7 @@ export default function StatsPage() {
   if (!isAdmin) {
     return (
       <div className="flex flex-col items-center justify-center flex-1 py-20 gap-4 text-center">
-        <div className="size-14 rounded-full bg-destructive/10 flex items-center justify-center">
-          <ShieldAlert className="size-6 text-destructive" />
-        </div>
+        <ShieldAlert className="size-6 text-destructive" />
         <div className="space-y-1">
           <p className="font-semibold text-foreground">
             {t.people.accessDenied}
@@ -240,7 +231,6 @@ export default function StatsPage() {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
             <StatTile
               live
-              icon={Activity}
               label={t.stats.onlineNow}
               value={stats.online.total}
               detail={t.stats.onlineDetail
@@ -251,17 +241,14 @@ export default function StatsPage() {
                 )}
             />
             <StatTile
-              icon={Users}
               label={t.stats.visitorsToday}
               value={today?.visitors ?? 0}
             />
             <StatTile
-              icon={Eye}
               label={t.stats.pageViewsToday}
               value={today?.pageViews ?? 0}
             />
             <StatTile
-              icon={UserCheck}
               label={t.stats.membersToday}
               value={today?.members ?? 0}
             />

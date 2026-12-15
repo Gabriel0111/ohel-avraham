@@ -59,7 +59,7 @@ export function GuestListCard({
       )}
     >
       <div className="flex items-start gap-3">
-        <div className="size-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0 ring-1 ring-primary/15">
+        <div className="size-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
           {guest.image ? (
             <Image
               src={guest.image}

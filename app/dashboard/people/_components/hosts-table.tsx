@@ -169,7 +169,7 @@ export function HostsTable({
                   variant="outline"
                   disabled={bulkBusy}
                   onClick={onBulkBlock}
-                  className="text-amber-700 border-amber-600/30 hover:bg-amber-50 dark:hover:bg-amber-950/20"
+                  className="text-warning border-warning/30 hover:bg-warning/10"
                 >
                   <Ban />
                   {t.people.bulkBlock}
@@ -198,7 +198,7 @@ export function HostsTable({
                       <ShieldCheck className="size-3.5" />
                       {t.people.bulkVerify}
                     </DropdownMenuItem>
-                    <DropdownMenuItem onClick={onBulkBlock} className="gap-2 text-amber-700 focus:text-amber-700 focus:bg-amber-50 dark:focus:bg-amber-950/20">
+                    <DropdownMenuItem onClick={onBulkBlock} className="gap-2 text-warning focus:text-warning focus:bg-warning/10">
                       <Ban className="size-3.5" />
                       {t.people.bulkBlock}
                     </DropdownMenuItem>
@@ -223,12 +223,12 @@ export function HostsTable({
           ) : (
             /* Normal search bar */
             <div className="relative w-full max-w-xs">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+              <Search className="absolute start-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
               <Input
                 placeholder={t.people.searchHosts}
                 value={search}
                 onChange={(e) => onSearchChange(e.target.value)}
-                className="pl-9 h-9"
+                className="ps-9 h-9"
               />
             </div>
           )}
@@ -249,8 +249,8 @@ export function HostsTable({
             <Table>
               <TableHeader>
                 <TableRow className="hover:bg-transparent border-b border-border/60">
-                  {isAdmin && <TableHead className="w-10 pl-4" />}
-                  <TableHead className="pl-5">{t.people.host}</TableHead>
+                  {isAdmin && <TableHead className="w-10 ps-4" />}
+                  <TableHead className="ps-5">{t.people.host}</TableHead>
                   <TableHead className="hidden md:table-cell">
                     {t.form.address}
                   </TableHead>
@@ -277,7 +277,7 @@ export function HostsTable({
                   </TableHead>
                   {isAdmin && <TableHead>{t.people.status}</TableHead>}
                   {isAdmin && (
-                    <TableHead className="pr-5 text-right">
+                    <TableHead className="pe-5 text-end">
                       {t.people.actions}
                     </TableHead>
                   )}
@@ -299,7 +299,7 @@ export function HostsTable({
                     >
                       {isAdmin && (
                         <TableCell
-                          className="w-10 pl-4 py-3"
+                          className="w-10 ps-4 py-3"
                           onClick={(e) => handleCheckboxClick(host, idx, e)}
                         >
                           <Checkbox
@@ -309,7 +309,7 @@ export function HostsTable({
                           />
                         </TableCell>
                       )}
-                      <TableCell className="pl-5 py-3">
+                      <TableCell className="ps-5 py-3">
                         <div className="flex items-center gap-3">
                           <div className="relative shrink-0">
                             <Avatar className="size-9 border border-border/50">
@@ -319,7 +319,7 @@ export function HostsTable({
                               </AvatarFallback>
                             </Avatar>
                             {host.isBlocked && (
-                              <span className="absolute -bottom-0.5 -right-0.5 size-3.5 flex items-center justify-center rounded-full bg-destructive ring-1 ring-background">
+                              <span className="absolute -bottom-0.5 -end-0.5 size-3.5 flex items-center justify-center rounded-full bg-destructive ring-1 ring-background">
                                 <Ban className="size-2 text-white" />
                               </span>
                             )}
@@ -395,7 +395,7 @@ export function HostsTable({
                       )}
                       {isAdmin && (
                         <TableCell
-                          className="pr-5 py-3 text-right"
+                          className="pe-5 py-3 text-end"
                           onClick={(e) => e.stopPropagation()}
                         >
                           <RowActionsMenu

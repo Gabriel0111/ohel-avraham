@@ -17,7 +17,7 @@ const Layout = ({ children }: PropsWithChildren) => {
       }
     >
       <AppSidebar variant="inset" />
-      <SidebarInset className="border-0 md:border border-border shadow-none md:shadow-md m-0 md:m-6 bg-card rounded-none md:rounded-2xl">
+      <SidebarInset className="border-0 md:border border-border shadow-none m-0 md:m-6 bg-card rounded-none md:rounded-2xl">
         <SiteHeader />
         <div id="main-content" tabIndex={-1} className="flex flex-1 flex-col outline-none">
           <DashboardContainer>

@@ -20,7 +20,7 @@ import { Spinner } from "@/components/ui/spinner";
 import AutocompleteAddress from "@/components/layout/autocomplete-address";
 import { useEnumLabel, useErrorMessage, useT } from "@/lib/i18n/context";
 import { UserRound } from "lucide-react";
-import { DobField, LanguagesField, NotesField, SectorEthnicityFields } from "@/app/(auth)/_components/shared-form-fields";
+import { DobField, LanguagesField, NotesField, PhoneField, SectorEthnicityFields } from "@/app/(auth)/_components/shared-form-fields";
 import { RegistrationSuccess } from "@/app/(auth)/_components/registration-success";
 import { setJustRegistered } from "@/lib/registration-success";
 
@@ -68,9 +68,8 @@ const GuestForm = () => {
 
           {/* Welcome header */}
           <div className="flex flex-col items-center gap-3 text-center py-2">
-            <div className="relative flex size-16 items-center justify-center rounded-2xl bg-linear-to-br from-amber-500/20 to-amber-500/5 shadow-sm shadow-amber-500/10 ring-1 ring-inset ring-amber-500/20">
-              <span className="absolute inset-0 rounded-2xl ring-4 ring-amber-500/5" />
-              <UserRound className="size-7 text-amber-600 dark:text-amber-400" />
+            <div className="flex size-14 items-center justify-center rounded-full bg-guest/10">
+              <UserRound className="size-7 text-guest" />
             </div>
             <div>
               <h1 className="text-2xl font-bold tracking-tight">
@@ -84,6 +83,9 @@ const GuestForm = () => {
 
           {/* Date of birth */}
           <DobField control={form.control as never} />
+
+          {/* Phone number — mandatory, shared with the host once confirmed */}
+          <PhoneField control={form.control as never} />
 
           {/* Gender */}
           <Controller

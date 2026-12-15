@@ -13,12 +13,6 @@ import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/native-select";
 import { Button } from "@/components/ui/button";
 import { buildHostSchema, hostSchemaDV, HostType } from "@/app/schemas/host";
-import * as RPNInput from "react-phone-number-input";
-import {
-  CountrySelect,
-  FlagComponent,
-  PhoneInput,
-} from "@/app/(auth)/_components/phone-number-comps";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { KASHROUT } from "@/app/enums/kashrout";
@@ -33,6 +27,7 @@ import {
   DobField,
   LanguagesField,
   NotesField,
+  PhoneField,
   SectorEthnicityFields,
   ToggleChip,
 } from "@/app/(auth)/_components/shared-form-fields";
@@ -83,7 +78,7 @@ const HostForm = () => {
         <div className="flex flex-col gap-5 w-full">
           {/* Welcome header */}
           <div className="flex flex-col items-center gap-3 text-center py-2">
-            <div className="size-16 rounded-2xl bg-primary/10 flex items-center justify-center ring-4 ring-primary/5">
+            <div className="size-14 rounded-full bg-primary/10 flex items-center justify-center">
               <Home className="size-7 text-primary" />
             </div>
             <div>
@@ -100,30 +95,7 @@ const HostForm = () => {
           <DobField control={form.control as never} />
 
           {/* Phone number */}
-          <Controller
-            name="phoneNumber"
-            control={form.control}
-            render={({ field, fieldState }) => (
-              <Field>
-                <FieldLabel>{t.form.phoneNumber}</FieldLabel>
-                <RPNInput.default
-                  defaultCountry="IL"
-                  className="flex rounded-md shadow-xs"
-                  international
-                  limitMaxLength
-                  flagComponent={FlagComponent}
-                  countrySelectComponent={CountrySelect}
-                  inputComponent={PhoneInput}
-                  placeholder="+972 58-1234567"
-                  value={field.value}
-                  onChange={field.onChange}
-                />
-                {fieldState.invalid && (
-                  <FieldError errors={[fieldState.error]} />
-                )}
-              </Field>
-            )}
-          />
+          <PhoneField control={form.control as never} />
 
           {/* Address */}
           <Controller

@@ -9,6 +9,7 @@ import {
 } from "./validators/guest";
 import { api, internal } from "./_generated/api";
 import { attachUsers } from "./helpers/attachUsers";
+import { requireValidPhone } from "./helpers/phone";
 import type { Doc } from "./_generated/dataModel";
 
 // Bounds the guest list shipped to hosts for search (mirrors PUBLIC_HOSTS_LIMIT).
@@ -79,11 +80,12 @@ export const createGuest = mutation({
     if (!identity) throw new ConvexError({ code: "unauthorized" });
 
     const authUserId = identity.subject;
-
-    const id = await ctx.db.insert("guests", {
-      authUserId,
+    const data = {
       ...args.data,
-    });
+      phoneNumber: requireValidPhone(args.data.phoneNumber),
+    };
+
+    const id = await ctx.db.insert("guests", { authUserId, ...data });
 
     await ctx.runMutation(api.users.addRoleToMe, { role: "guest" });
 
@@ -117,6 +119,10 @@ export const upsertGuest = mutation({
     if (!identity) throw new ConvexError({ code: "unauthorized" });
 
     const authUserId = identity.subject;
+    const data = {
+      ...args.data,
+      phoneNumber: requireValidPhone(args.data.phoneNumber),
+    };
 
     const existing = await ctx.db
       .query("guests")
@@ -124,14 +130,11 @@ export const upsertGuest = mutation({
       .unique();
 
     if (existing) {
-      await ctx.db.patch(existing._id, args.data);
+      await ctx.db.patch(existing._id, data);
       return { updated: true };
     }
 
-    const id = await ctx.db.insert("guests", {
-      authUserId,
-      ...args.data,
-    });
+    const id = await ctx.db.insert("guests", { authUserId, ...data });
 
     return { created: true, id };
   },

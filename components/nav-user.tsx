@@ -82,7 +82,6 @@ export function NavUser({
                     role="status"
                     className="absolute -top-1 -end-1 flex size-3"
                   >
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary/60 motion-reduce:hidden" />
                     <span className="relative inline-flex size-3 rounded-full bg-primary ring-2 ring-sidebar" />
                     <span className="sr-only">
                       {pendingCount > 1

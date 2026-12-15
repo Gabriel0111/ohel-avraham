@@ -27,7 +27,11 @@ import {
 import { FieldLabel } from "@/components/ui/field";
 import { Label } from "@/components/ui/label";
 import { Doc } from "@/convex/_generated/dataModel";
-import { useEnumLabel, useT } from "@/lib/i18n/context";
+import { useEnumLabel, useErrorMessage, useT } from "@/lib/i18n/context";
+import { Phone, TriangleAlert } from "lucide-react";
+import { PhoneNumberInput } from "@/app/(auth)/_components/phone-number-comps";
+import { PhoneNumber } from "@/components/ui/phone-number";
+import { ContactLink } from "../../_components/profile-ui/map-link";
 
 export function GuestProfileCard({
   guestData,
@@ -39,6 +43,7 @@ export function GuestProfileCard({
   const upsertGuest = useMutation(api.guests.upsertGuest);
   const { t } = useT();
   const el = useEnumLabel();
+  const getErrorMessage = useErrorMessage();
 
   const schema = useMemo(() => buildGuestSchema(t.validation), [t.validation]);
 
@@ -52,6 +57,7 @@ export function GuestProfileCard({
           gender: guestData.gender as GuestType["gender"],
           sector: guestData.sector as GuestType["sector"],
           ethnicity: guestData.ethnicity as GuestType["ethnicity"],
+          phoneNumber: guestData.phoneNumber ?? "",
           notes: guestData.notes || "",
         }
       : undefined,
@@ -63,8 +69,8 @@ export function GuestProfileCard({
         await upsertGuest({ data: { ...values, dob: values.dob.getTime() } });
         toast.success(t.common.save);
         setIsEditing(false);
-      } catch {
-        toast.error(t.auth.errorCreating);
+      } catch (e) {
+        toast.error(getErrorMessage(e, "profileCreateFailed"));
       }
     });
   };
@@ -98,14 +104,62 @@ export function GuestProfileCard({
               onClick={form.handleSubmit(handleSave)}
               disabled={isSaving}
             >
-              {isSaving && <Spinner className="mr-2 border-background/30" />}
+              {isSaving && <Spinner className="me-2 border-background/30" />}
               {t.common.save}
             </Button>
           </div>
         )}
       </div>
 
+      {/* Legacy guests registered before the phone became mandatory */}
+      {!guestData.phoneNumber && !isEditing && (
+        <button
+          type="button"
+          onClick={() => setIsEditing(true)}
+          className="flex w-full items-start gap-2.5 rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-start text-sm text-destructive"
+        >
+          <TriangleAlert className="mt-0.5 size-4 shrink-0" />
+          {t.guestProfile.phoneMissing}
+        </button>
+      )}
+
       <div className="divide-y divide-border/20">
+        {/* LIGNE : TELEPHONE — mandatory, revealed to the host once confirmed */}
+        <SettingsRow
+          label={t.form.phoneNumber}
+          description={t.guestProfile.phoneDesc}
+        >
+          {isEditing ? (
+            <Controller
+              name="phoneNumber"
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <div className="w-full space-y-1.5">
+                  <PhoneNumberInput
+                    value={field.value}
+                    onChange={field.onChange}
+                    onBlur={field.onBlur}
+                    invalid={fieldState.invalid}
+                  />
+                  {fieldState.error && (
+                    <p className="text-sm text-destructive">
+                      {fieldState.error.message}
+                    </p>
+                  )}
+                </div>
+              )}
+            />
+          ) : guestData.phoneNumber ? (
+            <ContactLink
+              href={`tel:${guestData.phoneNumber}`}
+              icon={Phone}
+              label={<PhoneNumber value={guestData.phoneNumber} />}
+            />
+          ) : (
+            <ViewValue value={undefined} />
+          )}
+        </SettingsRow>
+
         {/* LIGNE : REGION — featured, the guest's key matching dimension */}
         <SettingsRow
           label={t.guestProfile.preferredRegion}

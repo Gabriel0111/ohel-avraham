@@ -3,14 +3,12 @@ import { SECTORS } from "@/app/enums/sector";
 import { ETHNICITIES } from "@/app/enums/ethnicity";
 import { KASHROUT } from "@/app/enums/kashrout";
 import type { ValidationMessages } from "@/lib/i18n/translations";
+import { buildPhoneSchema } from "./phone";
 
 export const buildHostSchema = (m: ValidationMessages) =>
   z.object({
     dob: z.coerce.date({ message: m.dobInvalid }),
-    phoneNumber: z
-      .string({ message: m.phoneInvalid })
-      .min(9, m.phoneInvalid)
-      .regex(/^[0-9\-+()\s]+$/, m.phoneInvalid),
+    phoneNumber: buildPhoneSchema(m),
 
     address: z.string({ message: m.addressInvalid }).min(5, m.addressInvalid),
     lat: z.number().optional(),

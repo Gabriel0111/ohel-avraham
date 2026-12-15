@@ -17,12 +17,12 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#0C0A09",
+          background: "#101a2c",
           padding: 72,
           fontFamily: "sans-serif",
         }}
       >
-        {/* Warm bloom, echoing the amber mark */}
+        {/* Soft bloom, echoing the tekhelet mark */}
         <div
           style={{
             position: "absolute",
@@ -32,7 +32,7 @@ export default function OpengraphImage() {
             height: 720,
             borderRadius: 9999,
             background:
-              "radial-gradient(circle, rgba(217,119,6,0.38) 0%, rgba(180,83,9,0) 70%)",
+              "radial-gradient(circle, rgba(47,111,174,0.4) 0%, rgba(28,70,114,0) 70%)",
           }}
         />
 
@@ -42,7 +42,7 @@ export default function OpengraphImage() {
               width: 64,
               height: 64,
               borderRadius: 16,
-              background: "linear-gradient(135deg, #b45309 0%, #d97706 100%)",
+              background: "linear-gradient(135deg, #1c4672 0%, #2f6fae 100%)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -82,7 +82,7 @@ export default function OpengraphImage() {
           <div
             style={{
               fontSize: 30,
-              color: "#A8A29E",
+              color: "#A9B4C6",
               lineHeight: 1.4,
               maxWidth: 860,
             }}
@@ -97,7 +97,7 @@ export default function OpengraphImage() {
             alignItems: "center",
             gap: 14,
             fontSize: 24,
-            color: "#D97706",
+            color: "#7FA6D6",
             fontWeight: 600,
           }}
         >
@@ -106,7 +106,7 @@ export default function OpengraphImage() {
               width: 10,
               height: 10,
               borderRadius: 9999,
-              background: "#D97706",
+              background: "#7FA6D6",
             }}
           />
           ohel-avraham.com

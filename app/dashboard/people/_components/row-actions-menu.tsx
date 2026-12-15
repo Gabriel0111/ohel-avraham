@@ -84,9 +84,9 @@ export function RowActionsMenu({
             ) : (
               <DropdownMenuItem
                 onClick={() => onBlock(userId, true)}
-                className="gap-2 cursor-pointer text-amber-600 focus:text-amber-600 focus:bg-amber-50 dark:focus:bg-amber-950/20"
+                className="gap-2 cursor-pointer text-warning focus:text-warning focus:bg-warning/10"
               >
-                <Ban className="size-3.5 text-amber-600" />
+                <Ban className="size-3.5 text-warning" />
                 {t.people.block}
               </DropdownMenuItem>
             )}

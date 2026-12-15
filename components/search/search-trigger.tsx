@@ -64,7 +64,7 @@ export function SearchBarTrigger({ className }: SearchBarTriggerProps) {
           "group flex items-center gap-3 w-full max-w-xl mx-auto cursor-pointer",
           "p-2 ps-3 rounded-full",
           "bg-card/90 backdrop-blur-sm border border-border/60 shadow-sm",
-          "hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5",
+          "hover:border-primary/40",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2",
           "transition-all duration-300",
           className,

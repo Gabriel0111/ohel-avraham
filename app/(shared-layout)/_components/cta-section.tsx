@@ -5,7 +5,6 @@ import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { useT } from "@/lib/i18n/context";
-import { Sparkles } from "./sparkles";
 
 export function CTASection() {
   const { ref, isVisible } = useScrollAnimation(0.2);
@@ -14,19 +13,12 @@ export function CTASection() {
   return (
     <section ref={ref} className="py-20 md:py-28">
       <div
-        className="relative overflow-hidden rounded-3xl bg-primary px-6 py-16 md:px-16 md:py-24 flex flex-col items-center text-center gap-8 transition-all duration-700"
+        className="relative overflow-hidden rounded-2xl bg-primary px-6 py-16 md:px-16 md:py-24 flex flex-col items-center text-center gap-8 transition-all duration-700"
         style={{
           opacity: isVisible ? 1 : 0,
           transform: isVisible ? "translateY(0)" : "translateY(40px)",
         }}
       >
-        {/* Decorative circles */}
-        <div className="absolute -top-20 -right-20 size-64 rounded-full bg-primary-foreground/10" />
-        <div className="absolute -bottom-16 -left-16 size-48 rounded-full bg-primary-foreground/10" />
-
-        {/* Paillettes dorées — comme des flammes de bougie sur le violet */}
-        <Sparkles count={4} tone="amber" />
-
         <h2 className="relative text-3xl md:text-4xl lg:text-5xl font-bold text-primary-foreground text-balance max-w-2xl">
           {t.cta.title}
         </h2>
@@ -46,7 +38,7 @@ export function CTASection() {
             className={buttonVariants({
               variant: "secondary",
               size: "lg",
-              className: "group text-base px-8 h-12 bg-primary-foreground text-primary hover:bg-primary-foreground/90 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/15",
+              className: "group text-base px-8 h-12 bg-primary-foreground text-primary hover:bg-primary-foreground/90",
             })}
           >
             {t.cta.joinAsHost}
@@ -58,7 +50,7 @@ export function CTASection() {
               variant: "outline",
               size: "lg",
               className:
-                "text-base px-8 h-12 border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground bg-transparent transition-all duration-200 hover:-translate-y-0.5",
+                "text-base px-8 h-12 border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground bg-transparent",
             })}
           >
             {t.cta.joinAsGuest}

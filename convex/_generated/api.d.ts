@@ -20,6 +20,7 @@ import type * as helpers_attachUsers from "../helpers/attachUsers.js";
 import type * as helpers_avatarUrl from "../helpers/avatarUrl.js";
 import type * as helpers_canAccessRole from "../helpers/canAccessRole.js";
 import type * as helpers_deleteUserData from "../helpers/deleteUserData.js";
+import type * as helpers_phone from "../helpers/phone.js";
 import type * as hosts from "../hosts.js";
 import type * as http from "../http.js";
 import type * as requests from "../requests.js";
@@ -48,6 +49,7 @@ declare const fullApi: ApiFromModules<{
   "helpers/avatarUrl": typeof helpers_avatarUrl;
   "helpers/canAccessRole": typeof helpers_canAccessRole;
   "helpers/deleteUserData": typeof helpers_deleteUserData;
+  "helpers/phone": typeof helpers_phone;
   hosts: typeof hosts;
   http: typeof http;
   requests: typeof requests;

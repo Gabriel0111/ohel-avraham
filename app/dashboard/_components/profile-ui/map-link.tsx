@@ -1,36 +1,16 @@
 import Link from "next/link";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-
-// Tones mirror the admin detail-dialog field colors (address=primary/sky,
-// phone=blue). Full class strings — Tailwind can't see interpolated names.
-type ContactTone = "primary" | "blue";
-
-const TONES: Record<
-  ContactTone,
-  { icon: string; hoverBg: string; hoverText: string }
-> = {
-  primary: {
-    icon: "text-primary",
-    hoverBg: "hover:bg-primary/8",
-    hoverText: "group-hover:text-primary dark:group-hover:text-primary",
-  },
-  blue: {
-    icon: "text-blue-500",
-    hoverBg: "hover:bg-blue-500/8",
-    hoverText: "group-hover:text-blue-600 dark:group-hover:text-blue-300",
-  },
-};
 
 interface ContactLinkProps {
   href: string;
   icon: LucideIcon;
   /** Primary line shown to the user. */
-  label: string;
+  label: ReactNode;
   /** Optional secondary line (e.g. floor). */
   subLabel?: string;
-  tone?: ContactTone;
   /** Open in a new tab (external destinations like Google Maps). */
   external?: boolean;
   className?: string;
@@ -46,28 +26,24 @@ export function ContactLink({
   icon: Icon,
   label,
   subLabel,
-  tone = "primary",
   external = false,
   className,
 }: ContactLinkProps) {
-  const c = TONES[tone];
-
   return (
     <Link
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       className={cn(
         "group -mx-2.5 inline-flex max-w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-sm transition-colors",
-        c.hoverBg,
+        "hover:bg-primary/8",
         className,
       )}
     >
-      <Icon className={cn("size-4 shrink-0", c.icon)} />
+      <Icon className="size-4 shrink-0 text-muted-foreground" />
       <span className="min-w-0">
         <span
           className={cn(
-            "block truncate font-medium text-foreground transition-colors",
-            c.hoverText,
+            "block truncate font-medium text-foreground transition-colors group-hover:text-primary",
           )}
         >
           {label}
@@ -80,8 +56,7 @@ export function ContactLink({
       </span>
       <ArrowUpRight
         className={cn(
-          "size-3.5 shrink-0 text-muted-foreground/40 transition-all rtl:-scale-x-100",
-          c.hoverText,
+          "size-3.5 shrink-0 text-muted-foreground/40 transition-colors rtl:-scale-x-100 group-hover:text-primary",
         )}
       />
     </Link>

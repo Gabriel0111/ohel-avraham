@@ -35,6 +35,7 @@ import { useCoarsePointer } from "@/hooks/use-coarse-pointer";
 import flags from "react-phone-number-input/flags";
 import { Check, type LucideIcon } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { PhoneNumberInput } from "@/app/(auth)/_components/phone-number-comps";
 
 /**
  * Pill-shaped toggle matching the language selector chips: border + tint when
@@ -224,6 +225,28 @@ export const DobField = ({ control }: { control: Control<FieldValues> }) => (
     )}
   />
 );
+
+export const PhoneField = ({ control }: { control: Control<FieldValues> }) => {
+  const { t } = useT();
+  return (
+    <Controller
+      name="phoneNumber"
+      control={control}
+      render={({ field, fieldState }) => (
+        <Field data-invalid={fieldState.invalid || undefined}>
+          <FieldLabel>{t.form.phoneNumber}</FieldLabel>
+          <PhoneNumberInput
+            value={field.value}
+            onChange={field.onChange}
+            onBlur={field.onBlur}
+            invalid={fieldState.invalid}
+          />
+          {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+        </Field>
+      )}
+    />
+  );
+};
 
 export const SectorEthnicityFields = ({
   control,

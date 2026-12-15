@@ -17,7 +17,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { History, Mail, Phone } from "lucide-react";
-import { formatPhone } from "@/lib/format-phone";
+import { PhoneNumber } from "@/components/ui/phone-number";
 import {
   Tooltip,
   TooltipContent,
@@ -139,7 +139,7 @@ export function GuestVisitHistory({
         </div>
       )}
       {visits.length === 0 ? (
-        <p className="text-sm text-muted-foreground rounded-xl border border-border/60 bg-muted/30 px-3 py-2">
+        <p className="text-sm text-muted-foreground">
           {t.requests.visitHistoryEmpty}
         </p>
       ) : (
@@ -147,11 +147,11 @@ export function GuestVisitHistory({
           <p className="text-xs text-muted-foreground">
             {t.requests.visitHistoryHint}
           </p>
-          <ul className="flex flex-col gap-2">
+          <ul className="flex flex-col divide-y divide-border">
             {visits.map((v, i) => (
               <li
                 key={v.requestId}
-                className="flex items-center gap-3 rounded-xl border border-border/60 bg-muted/20 px-3 py-2.5"
+                className="flex items-center gap-3 py-2.5"
               >
                 {/* Rank — most recent stay first */}
                 <span className="w-4 shrink-0 text-center text-xs font-semibold tabular-nums text-muted-foreground/70">
@@ -180,13 +180,14 @@ export function GuestVisitHistory({
                       <TooltipTrigger asChild>
                         <a
                           href={`tel:${v.hostPhoneNumber}`}
-                          className="flex size-10 shrink-0 items-center justify-center rounded-xl ring-1 bg-blue-500/10 text-blue-600 ring-blue-500/15 transition-colors hover:bg-blue-500/20 dark:text-blue-300"
+                          aria-label={t.form.phoneNumber}
+                          className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                         >
                           <Phone className="size-4.5" />
                         </a>
                       </TooltipTrigger>
                       <TooltipContent>
-                        {formatPhone(v.hostPhoneNumber)}
+                        <PhoneNumber value={v.hostPhoneNumber} />
                       </TooltipContent>
                     </Tooltip>
                   )}
@@ -195,7 +196,8 @@ export function GuestVisitHistory({
                       <TooltipTrigger asChild>
                         <a
                           href={`mailto:${v.hostEmail}`}
-                          className="flex size-10 shrink-0 items-center justify-center rounded-xl ring-1 bg-rose-500/10 text-rose-600 ring-rose-500/15 transition-colors hover:bg-rose-500/20 dark:text-rose-300"
+                          aria-label={t.form.email}
+                          className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                         >
                           <Mail className="size-4.5" />
                         </a>

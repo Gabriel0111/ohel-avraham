@@ -2,47 +2,51 @@
 name: Ohel Avraham
 description: A warm, trustworthy, dignified platform connecting Shabbat hosts and guests in Israel.
 colors:
-  candlelight-amber: "oklch(0.541 0.175 46)"
-  candlelight-amber-hover: "oklch(0.606 0.165 46)"
-  on-amber: "oklch(0.985 0.008 75)"
-  ring-amber: "oklch(0.702 0.13 46)"
-  threshold-white: "oklch(0.985 0.003 72)"
+  tekhelet: "oklch(0.456 0.105 252)"
+  tekhelet-dark-mode: "oklch(0.68 0.11 250)"
+  on-tekhelet: "oklch(0.99 0.004 250)"
+  ring-tekhelet: "oklch(0.6 0.11 252)"
+  cool-ground: "oklch(0.982 0.005 250)"
   card-white: "oklch(1 0 0)"
-  ink: "oklch(0.145 0.008 50)"
-  surface-muted: "oklch(0.96 0.008 72)"
-  on-surface-muted: "oklch(0.21 0.018 55)"
-  muted-ink: "oklch(0.50 0.022 60)"
-  hairline: "oklch(0.915 0.008 70)"
-  destructive: "oklch(0.577 0.245 27.325)"
-  night-bg: "oklch(0.141 0.008 50)"
-  night-card: "oklch(0.21 0.012 50)"
+  ink: "oklch(0.257 0.047 261)"
+  surface-muted: "oklch(0.955 0.01 250)"
+  tekhelet-soft: "oklch(0.933 0.017 251)"
+  on-tekhelet-soft: "oklch(0.388 0.088 252)"
+  muted-ink: "oklch(0.503 0.029 265)"
+  hairline: "oklch(0.91 0.012 250)"
+  guest-teal: "oklch(0.52 0.09 190)"
+  warning: "oklch(0.56 0.12 70)"
+  success: "oklch(0.52 0.13 150)"
+  destructive: "oklch(0.55 0.2 27)"
+  night-bg: "oklch(0.18 0.025 258)"
+  night-card: "oklch(0.22 0.03 258)"
 typography:
   display:
-    fontFamily: "Plus Jakarta Sans, system-ui, sans-serif"
+    fontFamily: "Plus Jakarta Sans, Rubik, system-ui, sans-serif"
     fontSize: "1.875rem"
     fontWeight: 700
     lineHeight: 1.1
     letterSpacing: "-0.02em"
   headline:
-    fontFamily: "Plus Jakarta Sans, system-ui, sans-serif"
+    fontFamily: "Plus Jakarta Sans, Rubik, system-ui, sans-serif"
     fontSize: "1.25rem"
     fontWeight: 600
     lineHeight: 1.2
     letterSpacing: "-0.01em"
   title:
-    fontFamily: "Plus Jakarta Sans, system-ui, sans-serif"
+    fontFamily: "Plus Jakarta Sans, Rubik, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 600
     lineHeight: 1.4
     letterSpacing: "normal"
   body:
-    fontFamily: "Plus Jakarta Sans, system-ui, sans-serif"
+    fontFamily: "Plus Jakarta Sans, Rubik, system-ui, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 400
     lineHeight: 1.6
     letterSpacing: "normal"
   label:
-    fontFamily: "Plus Jakarta Sans, system-ui, sans-serif"
+    fontFamily: "Plus Jakarta Sans, Rubik, system-ui, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 500
     lineHeight: 1.2
@@ -66,22 +70,22 @@ spacing:
   lg: "24px"
 components:
   button-primary:
-    backgroundColor: "{colors.candlelight-amber}"
-    textColor: "{colors.on-amber}"
+    backgroundColor: "{colors.tekhelet}"
+    textColor: "{colors.on-tekhelet}"
     rounded: "{rounded.lg}"
     padding: "8px 16px"
     height: "36px"
   button-primary-hover:
-    backgroundColor: "{colors.candlelight-amber-hover}"
-    textColor: "{colors.on-amber}"
+    backgroundColor: "{colors.tekhelet-dark-mode}"
+    textColor: "{colors.on-tekhelet}"
   button-secondary:
     backgroundColor: "{colors.surface-muted}"
-    textColor: "{colors.on-surface-muted}"
+    textColor: "{colors.on-tekhelet-soft}"
     rounded: "{rounded.lg}"
     padding: "8px 16px"
   button-ghost:
     backgroundColor: "{colors.surface-muted}"
-    textColor: "{colors.on-surface-muted}"
+    textColor: "{colors.on-tekhelet-soft}"
     rounded: "{rounded.lg}"
   card:
     backgroundColor: "{colors.card-white}"
@@ -97,6 +101,8 @@ components:
 ---
 
 # Design System: Ohel Avraham
+
+> **Theme: Tekhelet** (Dec 2026). Tekhelet blue primary on cool near-white neutrals (no warm/beige surfaces), Plus Jakarta Sans for Latin text, Rubik for Hebrew characters (font-stack fallback). Guests are identified by `guest` (sea teal); `warning` is only for pending / unverified states. Prose below that mentions "candlelight amber" predates this theme: the tokens above are the source of truth.
 
 ## 1. Overview
 

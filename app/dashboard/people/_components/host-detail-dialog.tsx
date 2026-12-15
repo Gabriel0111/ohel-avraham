@@ -20,7 +20,7 @@ import {
   BookOpen,
 } from "lucide-react";
 import { useT } from "@/lib/i18n/context";
-import { formatPhone } from "@/lib/format-phone";
+import { PhoneLink } from "@/components/ui/phone-number";
 import { type Id } from "@/convex/_generated/dataModel";
 import { RoleBadge } from "@/app/dashboard/_components/profile-ui/role-badge";
 import { EnumPill } from "@/components/ui/enum-pill";
@@ -57,10 +57,10 @@ export function HostDetailDialog({
     <Dialog open={!!host} onOpenChange={() => onClose()}>
       <DialogContent className="sm:max-w-md p-0 gap-0 overflow-hidden rounded-2xl">
         {/* Header */}
-        <div className="relative bg-gradient-to-b from-primary/8 to-transparent px-6 pt-6 pb-5 border-b border-border/50">
+        <div className="relative px-6 pt-6 pb-5 border-b border-border/50">
           <DialogHeader className="p-0">
             <div className="flex items-start gap-4">
-              <Avatar className="size-16 shrink-0 ring-2 ring-primary/20 shadow-md">
+              <Avatar className="size-16 shrink-0">
                 <AvatarImage src={host.image} />
                 <AvatarFallback className="bg-primary/10 text-primary text-lg font-bold">
                   {getInitials(host.name)}
@@ -105,7 +105,7 @@ export function HostDetailDialog({
         {/* Body */}
         <div className="px-6 py-4">
           <DetailList>
-            <DetailRow icon={MapPin} tone="sky" label={t.form.address}>
+            <DetailRow icon={MapPin} label={t.form.address}>
               <a
                 href={mapsUrl(host.address)}
                 target="_blank"
@@ -122,25 +122,20 @@ export function HostDetailDialog({
                 </span>
               )}
             </DetailRow>
-            <DetailRow icon={Phone} tone="blue" label={t.form.phoneNumber}>
-              <a
-                href={`tel:${host.phoneNumber}`}
-                className="hover:text-primary transition-colors"
-              >
-                {formatPhone(host.phoneNumber)}
-              </a>
+            <DetailRow icon={Phone} label={t.form.phoneNumber}>
+              <PhoneLink value={host.phoneNumber} />
             </DetailRow>
             {host.email && (
-              <DetailRow icon={Mail} tone="rose" label={t.form.email}>
+              <DetailRow icon={Mail} label={t.form.email}>
                 <a
                   href={`mailto:${host.email}`}
-                  className="hover:text-rose-600 transition-colors break-all"
+                  className="hover:text-primary transition-colors break-all"
                 >
                   {host.email}
                 </a>
               </DetailRow>
             )}
-            <DetailRow icon={Calendar} tone="indigo" label={t.form.dateOfBirth}>
+            <DetailRow icon={Calendar} label={t.form.dateOfBirth}>
               {formatDate(host.dob, lang)}
               <span className="text-muted-foreground font-normal">
                 {" "}
@@ -148,7 +143,7 @@ export function HostDetailDialog({
               </span>
             </DetailRow>
             {host.notes && (
-              <DetailRow icon={StickyNote} tone="amber" label={t.form.notes}>
+              <DetailRow icon={StickyNote} label={t.form.notes}>
                 <span className="font-normal text-foreground/80 leading-relaxed whitespace-pre-wrap">
                   {host.notes}
                 </span>
@@ -160,13 +155,12 @@ export function HostDetailDialog({
         {/* Admin footer — only shown while the host is still pending */}
         {needsVerification && (
           <div className="px-6 py-4 border-t border-border/50 bg-muted/20 flex items-center justify-between gap-3">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-amber-500/30 bg-gradient-to-br from-amber-500/20 to-amber-500/10">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-warning/30 bg-warning/10">
               <span className="relative flex size-2">
-                <span className="absolute inset-0 inline-flex rounded-full bg-amber-500 opacity-75 animate-ping" />
-                <span className="relative inline-flex rounded-full size-2 bg-amber-500" />
+                <span className="relative inline-flex rounded-full size-2 bg-warning" />
               </span>
-              <Clock className="size-3.5 text-amber-600" />
-              <span className="text-sm font-semibold text-amber-700 dark:text-amber-300">
+              <Clock className="size-3.5 text-warning" />
+              <span className="text-sm font-semibold text-warning">
                 {t.people.unverified}
               </span>
             </div>

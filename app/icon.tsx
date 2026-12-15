@@ -11,7 +11,7 @@ export default function Icon() {
           width: 32,
           height: 32,
           borderRadius: 8,
-          background: "linear-gradient(135deg, #b45309 0%, #d97706 100%)",
+          background: "linear-gradient(135deg, #1c4672 0%, #2f6fae 100%)",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",

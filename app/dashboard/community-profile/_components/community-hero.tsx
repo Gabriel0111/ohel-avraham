@@ -3,7 +3,6 @@
 import { motion, useReducedMotion } from "motion/react";
 import {
   Accessibility,
-  CheckCircle2,
   Clock,
   Music,
   BookOpen,
@@ -28,25 +27,19 @@ type Accent = "sky" | "amber" | "slate";
 // Full class strings (Tailwind can't see interpolated color names).
 const ACCENT: Record<
   Accent,
-  { grad: string; ring: string; fallback: string; orb: string }
+  { ring: string; fallback: string }
 > = {
   sky: {
-    grad: "from-primary/12",
     ring: "ring-primary/25",
     fallback: "bg-primary/10 text-primary",
-    orb: "bg-primary/20",
   },
   amber: {
-    grad: "from-amber-500/12",
-    ring: "ring-amber-500/25",
-    fallback: "bg-amber-500/10 text-amber-600",
-    orb: "bg-amber-500/20",
+    ring: "ring-guest/25",
+    fallback: "bg-guest/10 text-guest",
   },
   slate: {
-    grad: "from-slate-500/10",
     ring: "ring-border",
-    fallback: "bg-slate-500/10 text-slate-600",
-    orb: "bg-slate-500/15",
+    fallback: "bg-muted text-muted-foreground",
   },
 };
 
@@ -95,27 +88,16 @@ export function CommunityHero({ user, host, guest }: CommunityHeroProps) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
       className={cn(
-        "relative overflow-hidden rounded-2xl border border-border/60",
-        "bg-gradient-to-br to-transparent",
-        a.grad,
+        "relative overflow-hidden rounded-2xl border border-border/60 bg-card",
       )}
     >
-      {/* Ambient accent glow — soft depth, never glassy. RTL-safe inset. */}
-      <div
-        aria-hidden
-        className={cn(
-          "pointer-events-none absolute -top-20 -end-16 size-56 rounded-full blur-3xl",
-          a.orb,
-        )}
-      />
-
       <div className="relative flex flex-col gap-5 p-5 sm:flex-row sm:gap-6 sm:p-7">
         {/* Avatar */}
         <div className="relative shrink-0">
           <Avatar
             className={cn(
               "size-20 shadow-sm ring-2 sm:size-24",
-              user.isVerified ? "ring-green-500/40" : a.ring,
+              user.isVerified ? "ring-success/40" : a.ring,
             )}
           >
             <AvatarImage src={user.image} alt={user.name ?? ""} />

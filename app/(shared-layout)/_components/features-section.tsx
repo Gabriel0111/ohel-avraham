@@ -28,14 +28,14 @@ function FeatureItem({
 }) {
   return (
     <div
-      className="group flex items-start gap-4 transition-all duration-700"
+      className="flex items-start gap-3.5 transition-all duration-700"
       style={{
         opacity: isVisible ? 1 : 0,
         transform: isVisible ? "translateY(0)" : "translateY(30px)",
         transitionDelay: `${index * 120}ms`,
       }}
     >
-      <div className="flex shrink-0 items-center justify-center size-11 rounded-xl bg-primary/10 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground group-hover:scale-105 group-hover:-rotate-3">
+      <div className="mt-0.5 shrink-0 text-primary">
         {icon}
       </div>
       <div className="space-y-1.5">

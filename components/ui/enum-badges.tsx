@@ -6,9 +6,9 @@ import { LANGUAGE_META } from "@/lib/i18n/lang";
 import type { Language } from "@/lib/i18n/translations";
 
 /**
- * Centralized enum badges. The colour for each enum is defined once here so the
- * whole site stays consistent:
- *   Sector = amber · Ethnicity = green · Kashrout = blue · Gender = per value.
+ * Centralized enum badges. Traits are descriptive, never evaluative, so they
+ * all share the neutral pill (see enum-pill.tsx); colour is kept for status
+ * and role.
  * Each badge resolves its own localized label via `useEnumLabel`, so callers
  * pass only the raw enum value.
  */
@@ -22,7 +22,7 @@ export function SectorBadge({
 }) {
   const el = useEnumLabel();
   return (
-    <EnumPill color="amber" className={className}>
+    <EnumPill color="slate" className={className}>
       {el.sector(value)}
     </EnumPill>
   );
@@ -37,7 +37,7 @@ export function EthnicityBadge({
 }) {
   const el = useEnumLabel();
   return (
-    <EnumPill color="green" className={className}>
+    <EnumPill color="slate" className={className}>
       {el.ethnicity(value)}
     </EnumPill>
   );
@@ -52,7 +52,7 @@ export function KashroutBadge({
 }) {
   const el = useEnumLabel();
   return (
-    <EnumPill color="blue" className={className}>
+    <EnumPill color="slate" className={className}>
       {el.kashrout(value)}
     </EnumPill>
   );

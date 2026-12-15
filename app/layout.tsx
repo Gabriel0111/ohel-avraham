@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Geist_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, Rubik, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ReactNode } from "react";
 import { ThemeProvider } from "@/components/ui/theme-provider";
@@ -19,6 +19,15 @@ import { env } from "@/lib/env";
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+});
+
+// Plus Jakarta Sans has no Hebrew glyphs. Rubik sits right after it in the
+// font stack (globals.css), so the browser draws Hebrew characters with
+// Rubik and everything else with Plus Jakarta, even within one line.
+const rubik = Rubik({
+  variable: "--font-rubik",
+  subsets: ["hebrew"],
   weight: ["400", "500", "600", "700", "800"],
 });
 
@@ -112,7 +121,7 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <body
-        className={`${plusJakarta.variable} ${geistMono.variable} antialiased select-none min-h-dvh overflow-y-auto`}
+        className={`${plusJakarta.variable} ${rubik.variable} ${geistMono.variable} antialiased select-none min-h-dvh overflow-y-auto`}
       >
         <ThemeProvider
           attribute="class"

@@ -13,18 +13,18 @@ import {
   Preview,
 } from "@react-email/components";
 
-// ─── Brand — the site's candlelight tokens, converted to email-safe hex ──────
+// ─── Brand — the site's Tekhelet tokens, converted to email-safe hex ─────────
 // (source of truth: DESIGN.md / app/globals.css, OKLCH → sRGB)
 
-const AMBER = "#bc4100"; // candlelight-amber (primary)
-const AMBER_TINT = "#f8ece6"; // primary/10 over white
-const ON_AMBER = "#fdf9f4"; // on-amber (button text)
-const BG = "#fbfaf8"; // threshold-white (site body)
+const PRIMARY = "#24598f"; // tekhelet blue (primary)
+const PRIMARY_TINT = "#e1eaf4"; // primary/10 over white
+const ON_PRIMARY = "#fbfcfe"; // button text on primary
+const BG = "#f7f9fc"; // cool near-white (site body)
 const CARD = "#ffffff";
-const INK = "#0d0907";
-const MUTED = "#6d6157"; // muted-ink
-const SURFACE = "#f5f1ec"; // surface-muted
-const HAIRLINE = "#e6e2dd";
+const INK = "#16233a";
+const MUTED = "#5c6475"; // muted-ink
+const SURFACE = "#eef2f7"; // surface-muted
+const HAIRLINE = "#e0e6ee";
 const GREEN = "#16a34a"; // accepted / verified
 const GREEN_TINT = "#e7f6ec";
 
@@ -89,7 +89,7 @@ function EmailLayout({
                 color: INK,
               }}
             >
-              Ohel<span style={{ color: AMBER }}>Avraham</span>
+              Ohel<span style={{ color: PRIMARY }}>Avraham</span>
             </Text>
             <Text style={{ margin: "2px 0 0", fontSize: 13, color: MUTED }}>
               La tente d’Abraham
@@ -106,7 +106,7 @@ function EmailLayout({
             }}
           >
             {/* Candlelight thread */}
-            <div style={{ height: 3, backgroundColor: AMBER }} />
+            <div style={{ height: 3, backgroundColor: PRIMARY }} />
 
             <div style={{ padding: "28px 32px" }}>{children}</div>
           </Section>
@@ -115,7 +115,7 @@ function EmailLayout({
           <Section style={{ textAlign: "center", paddingTop: 20 }}>
             <Text style={{ margin: 0, fontSize: 12, color: MUTED, lineHeight: "1.6" }}>
               Vous recevez cet email car vous êtes inscrit sur{" "}
-              <a href={siteUrl} style={{ color: AMBER, textDecoration: "none", fontWeight: 600 }}>
+              <a href={siteUrl} style={{ color: PRIMARY, textDecoration: "none", fontWeight: 600 }}>
                 Ohel Avraham
               </a>
               .
@@ -158,8 +158,8 @@ function PersonRow({
   name,
   sub,
   subColor = MUTED,
-  tint = AMBER_TINT,
-  tintText = AMBER,
+  tint = PRIMARY_TINT,
+  tintText = PRIMARY,
 }: {
   name: string;
   sub: string;
@@ -200,8 +200,8 @@ function PersonRow({
 
 function DateBadge({
   date,
-  color = AMBER,
-  bg = AMBER_TINT,
+  color = PRIMARY,
+  bg = PRIMARY_TINT,
 }: {
   date: string;
   color?: string;
@@ -254,7 +254,7 @@ function MessageQuote({ message }: { message: string }) {
 
 function DashboardButton({
   label = "Voir sur mon tableau de bord",
-  color = AMBER,
+  color = PRIMARY,
   href = `${siteUrl}/dashboard/requests`,
 }: {
   label?: string;
@@ -267,7 +267,7 @@ function DashboardButton({
       style={{
         display: "inline-block",
         backgroundColor: color,
-        color: ON_AMBER,
+        color: ON_PRIMARY,
         borderRadius: 10,
         padding: "11px 24px",
         fontSize: 14,
@@ -324,8 +324,8 @@ export function ResetPasswordEmail({ url }: { url: string }) {
         href={url}
         style={{
           display: "inline-block",
-          backgroundColor: AMBER,
-          color: ON_AMBER,
+          backgroundColor: PRIMARY,
+          color: ON_PRIMARY,
           borderRadius: 10,
           padding: "11px 24px",
           fontSize: 14,
@@ -478,7 +478,7 @@ export function RequestResponseEmail({
 
       <DashboardButton
         label={accepted ? "Voir les coordonnées" : "Trouver un autre hôte"}
-        color={accepted ? GREEN : AMBER}
+        color={accepted ? GREEN : PRIMARY}
       />
     </EmailLayout>
   );
@@ -528,7 +528,7 @@ export function InvitationResponseEmail({
 
       <DashboardButton
         label={accepted ? "Voir les coordonnées" : "Chercher d’autres invités"}
-        color={accepted ? GREEN : AMBER}
+        color={accepted ? GREEN : PRIMARY}
       />
     </EmailLayout>
   );
@@ -737,7 +737,7 @@ export function ContactEmail({
         subtitle="Via le formulaire de contact d’Ohel Avraham."
       />
 
-      <PersonRow name={name} sub={email} subColor={AMBER} />
+      <PersonRow name={name} sub={email} subColor={PRIMARY} />
 
       <MessageQuote message={message} />
 

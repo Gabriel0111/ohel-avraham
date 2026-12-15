@@ -13,30 +13,9 @@ const REDIRECT_MS = 9000;
 const EASE_OUT = [0.16, 1, 0.3, 1] as const;
 
 const theme = {
-  host: {
-    medallion: "from-primary to-primary",
-    glow: "bg-primary/25",
-    sparks: ["#a78bfa", "#f59e0b", "#c4b5fd"],
-  },
-  guest: {
-    medallion: "from-amber-500 to-amber-600",
-    glow: "bg-amber-500/25",
-    sparks: ["#34d399", "#f59e0b", "#6ee7b7"],
-  },
+  host: { medallion: "bg-primary" },
+  guest: { medallion: "bg-guest" },
 } as const;
-
-// A single warm burst radiating outward from the medallion — a touch of
-// celebration, not cartoon confetti.
-const SPARKS = Array.from({ length: 16 }, (_, i) => {
-  const angle = (i / 16) * Math.PI * 2 + (i % 2 ? 0.22 : 0);
-  const distance = 62 + (i % 4) * 17;
-  return {
-    x: Math.cos(angle) * distance,
-    y: Math.sin(angle) * distance,
-    size: i % 3 === 0 ? 8 : i % 3 === 1 ? 5 : 6,
-    delay: 0.16 + (i % 5) * 0.014,
-  };
-});
 
 function Checkmark({ reduce }: { reduce: boolean }) {
   return (
@@ -84,41 +63,10 @@ export function RegistrationSuccess({ role }: { role: "host" | "guest" }) {
       className="flex flex-col items-center gap-7 py-8 text-center"
     >
       <div className="relative grid place-items-center">
-        <motion.div
-          aria-hidden
-          className={cn("absolute size-32 rounded-full blur-2xl", c.glow)}
-          initial={reduce ? false : { opacity: 0, scale: 0.6 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.9, ease: EASE_OUT }}
-        />
-
-        {!reduce && (
-          <div aria-hidden className="absolute inset-0 grid place-items-center">
-            {SPARKS.map((s, i) => (
-              <motion.span
-                key={i}
-                className="absolute rounded-full"
-                style={{
-                  width: s.size,
-                  height: s.size,
-                  backgroundColor: c.sparks[i % c.sparks.length],
-                }}
-                initial={{ x: 0, y: 0, scale: 0, opacity: 0 }}
-                animate={{
-                  x: s.x,
-                  y: s.y,
-                  scale: [0, 1, 0.4],
-                  opacity: [0, 1, 0],
-                }}
-                transition={{ duration: 1.1, delay: s.delay, ease: EASE_OUT }}
-              />
-            ))}
-          </div>
-        )}
 
         <motion.div
           className={cn(
-            "relative grid size-24 place-items-center rounded-full bg-gradient-to-br text-white shadow-lg ring-8 ring-background",
+            "relative grid size-24 place-items-center rounded-full text-white",
             c.medallion,
           )}
           initial={reduce ? false : { scale: 0.5, opacity: 0 }}
@@ -155,7 +103,7 @@ export function RegistrationSuccess({ role }: { role: "host" | "guest" }) {
         transition={{ duration: 0.5, delay: reduce ? 0 : 0.5, ease: EASE_OUT }}
       >
         <p className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-          <ShieldCheck className="size-3.5 text-amber-500" />
+          <ShieldCheck className="size-3.5 text-warning" />
           {t.celebrate.pendingNote}
         </p>
         <Button
@@ -172,7 +120,7 @@ export function RegistrationSuccess({ role }: { role: "host" | "guest" }) {
           <motion.div
             className={cn(
               "h-full rounded-full",
-              role === "host" ? "bg-primary/70" : "bg-amber-400/70",
+              role === "host" ? "bg-primary/70" : "bg-guest/70",
             )}
             initial={{ width: "0%" }}
             animate={{ width: "100%" }}

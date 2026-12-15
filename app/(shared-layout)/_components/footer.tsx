@@ -22,12 +22,6 @@ export function Footer() {
           <div className="flex flex-col gap-3">
             <h4 className="text-sm font-semibold text-foreground">{t.footer.platform}</h4>
             <Link
-              href="/about"
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-            >
-              {t.nav.aboutUs}
-            </Link>
-            <Link
               href="/dashboard"
               className="text-sm text-muted-foreground hover:text-foreground transition-colors"
             >

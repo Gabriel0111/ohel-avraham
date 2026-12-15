@@ -150,7 +150,7 @@ export function GuestsTable({
           {isAdmin && selectionCount > 0 ? (
             /* Bulk action bar — replaces search when items are selected */
             <div className="flex items-center gap-2 flex-1 justify-end">
-              <span className="text-sm font-medium text-amber-600 tabular-nums whitespace-nowrap">
+              <span className="text-sm font-medium text-guest tabular-nums whitespace-nowrap">
                 {selectionCount} {t.people.selected}
               </span>
               {/* Full action buttons — hidden on small screens */}
@@ -168,7 +168,7 @@ export function GuestsTable({
                   variant="outline"
                   disabled={bulkBusy}
                   onClick={onBulkBlock}
-                  className="text-amber-700 border-amber-600/30 hover:bg-amber-50 dark:hover:bg-amber-950/20"
+                  className="text-warning border-warning/30 hover:bg-warning/10"
                 >
                   <Ban />
                   {t.people.bulkBlock}
@@ -197,7 +197,7 @@ export function GuestsTable({
                       <ShieldCheck className="size-3.5" />
                       {t.people.bulkVerify}
                     </DropdownMenuItem>
-                    <DropdownMenuItem onClick={onBulkBlock} className="gap-2 text-amber-700 focus:text-amber-700 focus:bg-amber-50 dark:focus:bg-amber-950/20">
+                    <DropdownMenuItem onClick={onBulkBlock} className="gap-2 text-warning focus:text-warning focus:bg-warning/10">
                       <Ban className="size-3.5" />
                       {t.people.bulkBlock}
                     </DropdownMenuItem>
@@ -222,12 +222,12 @@ export function GuestsTable({
           ) : (
             /* Normal search bar */
             <div className="relative w-full max-w-xs">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+              <Search className="absolute start-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
               <Input
                 placeholder={t.people.searchGuests}
                 value={search}
                 onChange={(e) => onSearchChange(e.target.value)}
-                className="pl-9 h-9"
+                className="ps-9 h-9"
               />
             </div>
           )}
@@ -248,8 +248,8 @@ export function GuestsTable({
             <Table>
               <TableHeader>
                 <TableRow className="hover:bg-transparent border-b border-border/60">
-                  {isAdmin && <TableHead className="w-10 pl-4" />}
-                  <TableHead className="pl-5">{t.people.guest}</TableHead>
+                  {isAdmin && <TableHead className="w-10 ps-4" />}
+                  <TableHead className="ps-5">{t.people.guest}</TableHead>
                   <TableHead className="hidden sm:table-cell">
                     {t.form.address}
                   </TableHead>
@@ -279,7 +279,7 @@ export function GuestsTable({
                   </TableHead>
                   {isAdmin && <TableHead>{t.people.status}</TableHead>}
                   {isAdmin && (
-                    <TableHead className="pr-5 text-right">
+                    <TableHead className="pe-5 text-end">
                       {t.people.actions}
                     </TableHead>
                   )}
@@ -295,13 +295,13 @@ export function GuestsTable({
                       className={cn(
                         "cursor-pointer transition-colors border-b border-border/40 last:border-0 select-none",
                         isSelected
-                          ? "bg-amber-500/5 hover:bg-amber-500/8"
+                          ? "bg-guest/5 hover:bg-guest/100/8"
                           : "hover:bg-accent/60 active:bg-accent",
                       )}
                     >
                       {isAdmin && (
                         <TableCell
-                          className="w-10 pl-4 py-3"
+                          className="w-10 ps-4 py-3"
                           onClick={(e) => handleCheckboxClick(guest, idx, e)}
                         >
                           <Checkbox
@@ -311,17 +311,17 @@ export function GuestsTable({
                           />
                         </TableCell>
                       )}
-                      <TableCell className="pl-5 py-3">
+                      <TableCell className="ps-5 py-3">
                         <div className="flex items-center gap-3">
                           <div className="relative shrink-0">
                             <Avatar className="size-9 border border-border/50">
                               <AvatarImage src={guest.image} />
-                              <AvatarFallback className="text-xs bg-amber-500/10 text-amber-600 font-semibold">
+                              <AvatarFallback className="text-xs bg-guest/10 text-guest font-semibold">
                                 {getInitials(guest.name)}
                               </AvatarFallback>
                             </Avatar>
                             {guest.isBlocked && (
-                              <span className="absolute -bottom-0.5 -right-0.5 size-3.5 flex items-center justify-center rounded-full bg-destructive ring-1 ring-background">
+                              <span className="absolute -bottom-0.5 -end-0.5 size-3.5 flex items-center justify-center rounded-full bg-destructive ring-1 ring-background">
                                 <Ban className="size-2 text-white" />
                               </span>
                             )}
@@ -342,7 +342,7 @@ export function GuestsTable({
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={(e) => e.stopPropagation()}
-                          className="text-sm text-muted-foreground hover:text-amber-600 transition-colors underline-offset-4 hover:underline"
+                          className="text-sm text-muted-foreground hover:text-primary transition-colors underline-offset-4 hover:underline"
                         >
                           {guest.region}
                         </a>
@@ -365,7 +365,7 @@ export function GuestsTable({
                         <span className="text-sm font-medium text-foreground tabular-nums">
                           {computeAge(guest.dob)}
                         </span>
-                        <span className="text-xs text-muted-foreground ml-1">
+                        <span className="text-xs text-muted-foreground ms-1">
                           {t.form.yearsOld}
                         </span>
                       </TableCell>
@@ -399,7 +399,7 @@ export function GuestsTable({
                       )}
                       {isAdmin && (
                         <TableCell
-                          className="pr-5 py-3 text-right"
+                          className="pe-5 py-3 text-end"
                           onClick={(e) => e.stopPropagation()}
                         >
                           <RowActionsMenu

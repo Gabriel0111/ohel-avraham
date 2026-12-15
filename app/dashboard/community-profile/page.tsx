@@ -45,7 +45,7 @@ export default function CommunityProfilePage() {
               <TabsTrigger value="host" className="rounded-lg gap-2 data-[state=active]:text-primary">
                 <Home className="size-4" />{t.profile.hostProfile}
               </TabsTrigger>
-              <TabsTrigger value="guest" className="rounded-lg gap-2 data-[state=active]:text-amber-600">
+              <TabsTrigger value="guest" className="rounded-lg gap-2 data-[state=active]:text-guest">
                 <User className="size-4" />{t.profile.guestProfile}
               </TabsTrigger>
             </TabsList>

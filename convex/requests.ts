@@ -20,6 +20,19 @@ async function getUserByAuthId(ctx: QueryCtx, authUserId: string) {
     .unique();
 }
 
+// A guest must have a phone on file before a Shabbat is arranged, so the host
+// can reach them. Only legacy guest profiles (created before the phone became
+// mandatory) can lack one; accounts without a guest profile are unaffected.
+async function assertGuestHasPhone(ctx: QueryCtx, guestAuthUserId: string) {
+  const guest = await ctx.db
+    .query("guests")
+    .withIndex("by_authUserId", (q) => q.eq("authUserId", guestAuthUserId))
+    .unique();
+  if (guest && !guest.phoneNumber) {
+    throw new ConvexError({ code: "phoneRequired" });
+  }
+}
+
 function formatDate(ms: number) {
   return new Date(ms).toLocaleDateString("fr-FR", {
     weekday: "long",
@@ -63,6 +76,7 @@ export const createRequest = mutation({
     if (!isVerifiedAccount(guestUser)) {
       throw new ConvexError({ code: "notVerified" });
     }
+    await assertGuestHasPhone(ctx, guestAuthUserId);
 
     const host = await ctx.db.get(args.hostId);
     if (!host) throw new ConvexError({ code: "hostNotFound" });
@@ -218,6 +232,10 @@ export const respondToRequest = mutation({
     if (request.status !== "pending") {
       throw new ConvexError({ code: "requestNotPending" });
     }
+    // A guest accepting a host's invitation must be reachable by phone.
+    if (args.accept && initiator === "host") {
+      await assertGuestHasPhone(ctx, request.guestAuthUserId);
+    }
 
     const status: "accepted" | "declined" = args.accept
       ? "accepted"
@@ -369,7 +387,7 @@ async function enrichRequest(
     // Contact — revealed once accepted and before the date lapses
     email: reveal ? user?.email : undefined,
     notes: reveal ? guest?.notes : undefined,
-    phoneNumber: reveal ? host?.phoneNumber : undefined,
+    phoneNumber: reveal ? (host?.phoneNumber ?? guest?.phoneNumber) : undefined,
     address: reveal ? host?.address : undefined,
     floor: reveal ? host?.floor : undefined,
     entrance: reveal ? host?.entrance : undefined,

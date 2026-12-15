@@ -7,7 +7,7 @@ const ROLE_COLORS: Record<string, PillColor> = {
   admin: "red",
   host: "sky",
   "guest:host": "sky",
-  guest: "amber",
+  guest: "teal",
 };
 
 export function RoleBadge({ role }: { role: string }) {

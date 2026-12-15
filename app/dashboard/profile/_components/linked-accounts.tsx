@@ -3,13 +3,11 @@
 import { useEffect, useState, useTransition } from "react";
 import { authClient } from "@/lib/auth-client";
 import { Button } from "@/components/ui/button";
-import { EnumPill } from "@/components/ui/enum-pill";
 import GoogleIcon from "@/components/icons/google";
 import { CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 import { Spinner } from "@/components/ui/spinner";
 import { Skeleton } from "@/components/ui/skeleton";
-import { cn } from "@/lib/utils";
 import { useT } from "@/lib/i18n/context";
 
 type Account = {
@@ -100,37 +98,21 @@ export function LinkedAccounts() {
   };
 
   return (
-    <div className="space-y-3">
-      {/* Google — status-tinted like the verification cards: green when linked,
-          calm neutral when not (linking is optional, never a warning). */}
-      <div
-        className={cn(
-          "flex items-center justify-between p-4 rounded-xl border transition-colors",
-          isGoogleLinked
-            ? "border-green-500/20 bg-gradient-to-br from-green-500/10 to-transparent"
-            : "border-border bg-gradient-to-br from-muted/40 to-transparent",
-        )}
-      >
-        <div className="flex items-center gap-3">
-          <div
-            className={cn(
-              "p-2 rounded-full transition-colors",
-              isGoogleLinked
-                ? "bg-green-500/15 text-green-600"
-                : "bg-muted text-muted-foreground",
-            )}
-          >
-            <GoogleIcon className="size-4" />
-          </div>
-          <p className="text-sm font-medium">{t.profile.googleAccount}</p>
-        </div>
-        {isLoading ? (
-          <Skeleton className="h-7 w-20 rounded-full" />
-        ) : isGoogleLinked ? (
-          <EnumPill color="green" icon={CheckCircle2}>
-            {t.profile.linked}
-          </EnumPill>
-        ) : (
+    // Google: linked shows a quiet check, unlinked offers the action (linking
+    // is optional, never a warning).
+    <div className="flex items-center justify-between gap-3">
+      <div className="flex items-center gap-3">
+        <GoogleIcon className="size-5 shrink-0" />
+        <p className="text-sm font-medium">{t.profile.googleAccount}</p>
+      </div>
+      {isLoading ? (
+        <Skeleton className="h-7 w-20 rounded-full" />
+      ) : isGoogleLinked ? (
+        <span className="inline-flex items-center gap-1.5 text-sm text-success">
+          <CheckCircle2 className="size-4" />
+          {t.profile.linked}
+        </span>
+      ) : (
           <Button size="sm" variant="outline" onClick={handleLinkGoogle} disabled={isPending} className="gap-2">
             {isPending ? (
               <><Spinner className="size-3" />{t.profile.linkingGoogle}</>
@@ -139,7 +121,6 @@ export function LinkedAccounts() {
             )}
           </Button>
         )}
-      </div>
     </div>
   );
 }

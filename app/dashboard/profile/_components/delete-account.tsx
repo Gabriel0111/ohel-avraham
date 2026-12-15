@@ -75,22 +75,14 @@ export function DeleteAccount() {
 
   return (
     <AlertDialog>
-      <div className="flex items-center justify-between p-4 rounded-xl border border-destructive/20 bg-gradient-to-br from-destructive/10 to-transparent">
-        <div className="flex items-center gap-3">
-          <div className="p-2 rounded-full bg-destructive/15 text-destructive">
-            <Trash2 className="size-4" />
-          </div>
-          <p className="text-sm font-medium text-destructive">
-            {t.profile.deleteAccount}
-          </p>
-        </div>
-
-        <AlertDialogTrigger asChild>
-          <Button variant="destructive" size="sm" className="shrink-0">
-            {t.profile.deleteAccount}
-          </Button>
-        </AlertDialogTrigger>
-      </div>
+      {/* The section title and description already explain the stakes; the
+          action stands alone, confirmed in a dialog. */}
+      <AlertDialogTrigger asChild>
+        <Button variant="outline" size="sm" className="gap-2 border-destructive/40 text-destructive hover:bg-destructive/10 hover:text-destructive">
+          <Trash2 className="size-4" />
+          {t.profile.deleteAccount}
+        </Button>
+      </AlertDialogTrigger>
 
       <AlertDialogContent>
         <AlertDialogHeader>

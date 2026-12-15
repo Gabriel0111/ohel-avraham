@@ -1,18 +1,8 @@
 import { cn } from "@/lib/utils";
 
 // A calm, unified field list used for revealed profile / contact details
-// (admin people dialogs, accepted-request reveals). Tone lives on the icon
-// only; labels are sentence-case, values sit below in ink.
-
-export type FieldTone = "sky" | "blue" | "rose" | "indigo" | "amber";
-
-const FIELD_TONE: Record<FieldTone, string> = {
-  sky: "text-primary",
-  blue: "text-blue-500",
-  rose: "text-rose-500",
-  indigo: "text-indigo-500",
-  amber: "text-amber-600",
-};
+// (admin people dialogs, accepted-request reveals). Icons are muted: they help
+// scanning, they don't need a colour each.
 
 export function DetailList({
   className,
@@ -24,7 +14,7 @@ export function DetailList({
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-xl border border-border/60 bg-muted/20 divide-y divide-border/40",
+        "overflow-hidden rounded-xl border border-border divide-y divide-border",
         className,
       )}
     >
@@ -35,18 +25,16 @@ export function DetailList({
 
 export function DetailRow({
   icon: Icon,
-  tone,
   label,
   children,
 }: {
   icon: React.ComponentType<{ className?: string }>;
-  tone: FieldTone;
   label: string;
   children: React.ReactNode;
 }) {
   return (
     <div className="flex items-start gap-3 px-3.5 py-3">
-      <Icon className={cn("size-4 shrink-0 mt-0.5", FIELD_TONE[tone])} />
+      <Icon className="size-4 shrink-0 mt-0.5 text-muted-foreground" />
       <div className="min-w-0 flex-1">
         <p className="text-xs text-muted-foreground mb-0.5">{label}</p>
         <div className="text-sm font-medium text-foreground break-words">

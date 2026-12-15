@@ -16,14 +16,10 @@ export const EmptyProfile = () => {
       initial={reduce ? false : { opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-      className="flex flex-col items-center justify-center gap-5 rounded-2xl border border-dashed border-border/70 bg-gradient-to-b from-muted/30 to-transparent px-6 py-12 text-center"
+      className="flex flex-col items-center justify-center gap-5 rounded-2xl border border-dashed border-border/70 px-6 py-12 text-center"
     >
       <div className="relative grid place-items-center">
-        <div
-          aria-hidden
-          className="absolute size-20 rounded-full bg-primary/10 blur-xl"
-        />
-        <div className="relative grid size-16 place-items-center rounded-2xl bg-gradient-to-br from-primary/15 to-primary/5 text-primary ring-1 ring-primary/15">
+        <div className="relative grid size-16 place-items-center rounded-full bg-primary/10 text-primary">
           <Tent className="size-7" />
         </div>
       </div>

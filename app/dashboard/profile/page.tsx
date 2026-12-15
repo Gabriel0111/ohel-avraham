@@ -2,13 +2,10 @@
 
 import { useEffect, useState, useTransition } from "react";
 import { useFullProfile } from "@/app/dashboard/_components/profile-provider";
-import { Calendar, CheckCircle2, MailCheck } from "lucide-react";
-import { EnumPill } from "@/components/ui/enum-pill";
+import { MailCheck } from "lucide-react";
 import { RoleBadge } from "@/app/dashboard/_components/profile-ui/role-badge";
 import { EditButton } from "@/app/dashboard/_components/profile-ui/edit-button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { cn } from "@/lib/utils";
-import { getStatusRingClass } from "@/lib/role-style";
 import { PageHeader } from "@/app/dashboard/_components/dashboard-page-ui/page-header";
 import { PageSection } from "@/app/dashboard/_components/dashboard-page-ui/page-section";
 import { ProfileLoading } from "@/app/dashboard/_components/profile-ui/profile-loading";
@@ -96,12 +93,7 @@ export default function ProfilePage() {
             />
           ) : (
             <div className="flex gap-4 items-start">
-              <Avatar
-                className={cn(
-                  "size-20 shrink-0 shadow-sm ring-2",
-                  getStatusRingClass(user),
-                )}
-              >
+              <Avatar className="size-20 shrink-0">
                 <AvatarImage src={user.image} alt={user.name ?? ""} />
                 <AvatarFallback className="bg-muted text-3xl font-semibold text-muted-foreground">
                   {user.name?.[0]?.toUpperCase()}
@@ -121,12 +113,9 @@ export default function ProfilePage() {
                     className="ms-auto"
                   />
                 </div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-muted/60 px-2.5 py-1 text-xs font-medium text-muted-foreground">
-                  <Calendar className="size-3.5 shrink-0" />
-                  <span>
-                    {t.profile.joined} {joinDate}
-                  </span>
-                </span>
+                <p className="text-sm text-muted-foreground">
+                  {t.profile.joined} {joinDate}
+                </p>
               </div>
             </div>
           )}
@@ -137,15 +126,13 @@ export default function ProfilePage() {
           title={t.profile.verificationStatus}
           description={t.profile.verificationStatusDesc}
         >
-          <div className="space-y-3">
-            {user.role !== "admin" && (
-              <VerificationStatus
-                isVerified={user.isVerified}
-                verifiedBy={user.verifiedBy}
-                verifiedAt={user.verifiedAt}
-              />
-            )}
-          </div>
+          {user.role !== "admin" && (
+            <VerificationStatus
+              isVerified={user.isVerified}
+              verifiedBy={user.verifiedBy}
+              verifiedAt={user.verifiedAt}
+            />
+          )}
         </PageSection>
 
         {/* VÉRIFICATION DE L'EMAIL */}
@@ -157,26 +144,18 @@ export default function ProfilePage() {
             {emailInfoLoading ? (
               <EmailVerificationSkeleton />
             ) : (
-              <div
-                className={`flex items-center justify-between p-4 rounded-xl border ${emailVerified ? "border-green-500/20 bg-gradient-to-br from-green-500/10 to-transparent" : "border-amber-500/20 bg-gradient-to-br from-amber-500/10 to-transparent"}`}
-              >
+              <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div
-                    className={`p-2 rounded-full ${emailVerified ? "bg-green-500/15 text-green-600" : "bg-amber-500/15 text-amber-600"}`}
-                  >
-                    <MailCheck className="size-4" />
-                  </div>
+                  <MailCheck
+                    className={`size-5 shrink-0 ${emailVerified ? "text-success" : "text-warning"}`}
+                  />
                   <p className="text-sm font-medium">
                     {emailVerified
                       ? t.profile.emailVerifiedTitle
                       : t.profile.emailNotVerifiedTitle}
                   </p>
                 </div>
-                {emailVerified ? (
-                  <EnumPill color="green" icon={CheckCircle2} className="shrink-0">
-                    {t.profile.verified}
-                  </EnumPill>
-                ) : (
+                {!emailVerified && (
                   <Button
                     variant="outline"
                     size="sm"

@@ -23,7 +23,7 @@ import {
   SectorBadge,
 } from "@/components/ui/enum-badges";
 import { toast } from "sonner";
-import { formatPhone } from "@/lib/format-phone";
+import { PhoneLink } from "@/components/ui/phone-number";
 import {
   CalendarDays,
   Users,
@@ -139,7 +139,7 @@ function PartyDateRow({
 function MessageBlock({ message }: { message?: string }) {
   if (!message) return null;
   return (
-    <div className="flex items-start gap-2 rounded-xl border border-border/60 bg-muted/30 px-3 py-2">
+    <div className="flex items-start gap-2 border-s-2 border-border ps-3">
       <MessageSquare className="size-3.5 text-muted-foreground shrink-0 mt-0.5" />
       <p className="text-sm text-foreground/80 leading-relaxed whitespace-pre-wrap">
         {message}
@@ -193,21 +193,19 @@ function RequestRow({
       type="button"
       onClick={onClick}
       className={cn(
-        "group w-full cursor-pointer rounded-2xl border p-4 text-start transition-colors active:bg-accent",
-        expired
-          ? // Past dates: the whole card recedes rather than the date alone.
-            "border-border/40 bg-muted/40 text-muted-foreground opacity-70 hover:opacity-100 hover:bg-accent/40"
-          : "border-border/60 bg-card hover:bg-accent/60",
+        "group w-full cursor-pointer px-4 py-4 text-start transition-colors hover:bg-accent/50 active:bg-accent",
+        // Past dates: the whole row recedes rather than the date alone.
+        expired && "text-muted-foreground opacity-60 hover:opacity-100",
       )}
     >
       <div className="flex items-center gap-3">
-        <Avatar className="size-10 shrink-0 border border-border/50">
+        <Avatar className="size-10 shrink-0">
           <AvatarImage src={image} />
           <AvatarFallback
             className={cn(
               "text-xs font-semibold",
               fallbackColor === "amber"
-                ? "bg-amber-500/10 text-amber-600"
+                ? "bg-guest/10 text-guest"
                 : "bg-primary/10 text-primary",
             )}
           >
@@ -223,7 +221,7 @@ function RequestRow({
           </div>
           <div className="mt-1 flex flex-wrap items-center gap-1.5">{pills}</div>
         </div>
-        <ChevronRight className="size-4 shrink-0 text-muted-foreground/40 transition-transform group-hover:translate-x-0.5" />
+        <ChevronRight className="size-4 shrink-0 text-muted-foreground/40 rtl:-scale-x-100" />
       </div>
       <div className="mt-3">
         <PartyDateRow date={date} adults={adults} kids={kids} expired={expired} />
@@ -281,25 +279,17 @@ function RequestDetailDialog({
       <DialogContent className="sm:max-w-md p-0 gap-0 overflow-hidden rounded-2xl">
         {/* Header */}
         <div
-          className={cn(
-            "relative bg-gradient-to-b to-transparent px-6 pt-6 pb-5 border-b border-border/50",
-            isGuest ? "from-amber-500/8" : "from-primary/8",
-          )}
+          className="relative px-6 pt-6 pb-5 border-b border-border/50"
         >
           <DialogHeader className="p-0">
             <div className="flex items-start gap-4">
-              <Avatar
-                className={cn(
-                  "size-14 shrink-0 ring-2 shadow-md",
-                  isGuest ? "ring-amber-500/20" : "ring-primary/20",
-                )}
-              >
+              <Avatar className="size-14 shrink-0">
                 <AvatarImage src={p.image} />
                 <AvatarFallback
                   className={cn(
                     "text-base font-bold",
                     isGuest
-                      ? "bg-amber-500/10 text-amber-600"
+                      ? "bg-guest/10 text-guest"
                       : "bg-primary/10 text-primary",
                   )}
                 >
@@ -355,34 +345,34 @@ function RequestDetailDialog({
             ) : isGuest ? (
               <DetailList>
                 {p.region && (
-                  <DetailRow icon={MapPin} tone="amber" label={t.form.address}>
+                  <DetailRow icon={MapPin} label={t.form.address}>
                     <a
                       href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.region)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:text-amber-600 transition-colors underline-offset-4 hover:underline"
+                      className="hover:text-primary transition-colors underline-offset-4 hover:underline"
                     >
                       {p.region}
                     </a>
                   </DetailRow>
                 )}
                 {p.email && (
-                  <DetailRow icon={Mail} tone="rose" label={t.form.email}>
+                  <DetailRow icon={Mail} label={t.form.email}>
                     <a
                       href={`mailto:${p.email}`}
-                      className="hover:text-rose-600 transition-colors"
+                      className="hover:text-primary transition-colors"
                     >
                       {p.email}
                     </a>
                   </DetailRow>
                 )}
                 {p.dob != null && (
-                  <DetailRow icon={CalendarDays} tone="indigo" label={t.form.age}>
+                  <DetailRow icon={CalendarDays} label={t.form.age}>
                     {computeAge(p.dob)} {t.form.yearsOld}
                   </DetailRow>
                 )}
                 {p.notes && (
-                  <DetailRow icon={StickyNote} tone="amber" label={t.form.notes}>
+                  <DetailRow icon={StickyNote} label={t.form.notes}>
                     <span className="font-normal text-foreground/80 leading-relaxed whitespace-pre-wrap">
                       {p.notes}
                     </span>
@@ -392,17 +382,12 @@ function RequestDetailDialog({
             ) : p.phoneNumber || p.address ? (
               <DetailList>
                 {p.phoneNumber && (
-                  <DetailRow icon={Phone} tone="blue" label={t.form.phoneNumber}>
-                    <a
-                      href={`tel:${p.phoneNumber}`}
-                      className="hover:text-primary transition-colors"
-                    >
-                      {formatPhone(p.phoneNumber)}
-                    </a>
+                  <DetailRow icon={Phone} label={t.form.phoneNumber}>
+                    <PhoneLink value={p.phoneNumber} />
                   </DetailRow>
                 )}
                 {p.address && (
-                  <DetailRow icon={MapPin} tone="sky" label={t.form.address}>
+                  <DetailRow icon={MapPin} label={t.form.address}>
                     <a
                       href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.address)}`}
                       target="_blank"
@@ -538,7 +523,7 @@ function RequestsList({ direction }: { direction: Direction }) {
 
   return (
     <>
-      <div className="flex flex-col gap-3">
+      <div className="overflow-hidden rounded-xl border border-border divide-y divide-border">
         {items.map((r) => {
           const isGuest = r.counterpartyKind === "guest";
           return (
@@ -594,9 +579,7 @@ function EmptyState({
 }) {
   return (
     <div className="flex flex-col items-center justify-center py-16 gap-3 text-muted-foreground">
-      <div className="size-14 rounded-2xl bg-muted flex items-center justify-center">
-        <Icon className="size-6" />
-      </div>
+      <Icon className="size-6" />
       <p className="text-sm">{label}</p>
     </div>
   );

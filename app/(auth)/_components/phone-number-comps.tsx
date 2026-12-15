@@ -189,3 +189,41 @@ export const FlagComponent = ({ country, countryName }: RPNInput.FlagProps) => {
     </span>
   );
 };
+
+type PhoneNumberInputProps = {
+  value: string | undefined;
+  onChange: (value: string) => void;
+  onBlur?: () => void;
+  invalid?: boolean;
+  className?: string;
+};
+
+/**
+ * International phone input (country picker + number), preset to Israel.
+ * Forced left-to-right: a phone number reads "+972 50…" in every language,
+ * so the field must not mirror under Hebrew (RTL).
+ */
+export const PhoneNumberInput = ({
+  value,
+  onChange,
+  onBlur,
+  invalid,
+  className,
+}: PhoneNumberInputProps) => (
+  <div dir="ltr" className={cn("w-full", className)}>
+    <RPNInput.default
+      defaultCountry="IL"
+      className="flex rounded-md shadow-xs"
+      international
+      limitMaxLength
+      flagComponent={FlagComponent}
+      countrySelectComponent={CountrySelect}
+      inputComponent={PhoneInput}
+      placeholder="+972 58-123-4567"
+      value={value}
+      onChange={(v) => onChange(v ?? "")}
+      onBlur={onBlur}
+      aria-invalid={invalid || undefined}
+    />
+  </div>
+);
